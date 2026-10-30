@@ -25,4 +25,5 @@
 .config/yazi/flavors/rose-pine-dawn.yazi
 .config/yazi/flavors/rose-pine.yazi
 .config/zellij/themes/rose-pine.kdl
+.skhdrc
 {{ end -}}

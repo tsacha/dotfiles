@@ -19,13 +19,6 @@ chezmoi -S ~/Git/dotfiles apply
 raccourcis clavier et layout Ergo-L). Se déconnecter puis se reconnecter si le
 layout n'est pas immédiatement actif.
 
-## skhd
-
-```bash
-brew install koekeishiya/formulae/skhd
-brew services start skhd
-```
-
 ## YubiKey / GPG
 
 Les dotfiles publics viennent d'installer `gpg-agent.conf`, avec le support
