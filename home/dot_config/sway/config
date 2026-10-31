@@ -3,6 +3,8 @@ set $left h
 set $down j
 set $up k
 set $right l
+set $prev n
+set $next r
 set $term ghostty
 set $menu fuzzel
 
@@ -16,10 +18,12 @@ floating_modifier $mod normal
 
 # Move your focus around
 bindsym $mod+$left focus left
+bindsym $mod+$prev focus prev
 bindsym $mod+$down focus down
 bindsym $mod+$up focus up
 bindsym $mod+$right focus right
-# Or use $mod+[up|down|left|right]
+bindsym $mod+$next focus next
+
 bindsym $mod+Left focus left
 bindsym $mod+Down focus down
 bindsym $mod+Up focus up
