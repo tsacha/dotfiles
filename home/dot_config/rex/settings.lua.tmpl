@@ -1,0 +1,68 @@
+-- Each platform's client names its settings differently: keys are the client.setting.* actions
+-- listed by `rex -C <client> actions`.
+return {
+  themes = { "{{ .theme.light.title }}", "{{ .theme.dark.title }}" },
+
+  macos = {
+    ["terminal.typography.font"]                  = "GeistMono Nerd Font Mono",
+    ["terminal.typography.size"]                  = 16,
+    ["terminal.advanced_fonts.smoothing"]         = false,
+    ["terminal.advanced_fonts.ligatures"]         = true,
+    ["terminal.colors.contrast"]                  = false,
+    ["terminal.colors.palette"]                   = false,
+    ["terminal.colors.display_p3"]                = true,
+    ["terminal.cursor.shaders"]                   = false,
+    ["terminal.keyboard.option"]                  = "left_sends_alt",
+    ["terminal.scrolling.smooth"]                 = true,
+    ["terminal.selection.copy_on_select"]         = true,
+    ["terminal.selection.play_animation_on_copy"] = false,
+    ["terminal.selection.corners"]                = false,
+
+    ["themes.light.palette"]                      = "{{ .theme.light.title }}",
+    ["themes.dark.palette"]                       = "{{ .theme.dark.title }}",
+    ["themes.light.extended_palette"]             = true,
+    ["themes.dark.extended_palette"]              = true,
+
+    ["interface.appearance.tint"]                 = true,
+    ["interface.appearance.glass"]                = true,
+    ["interface.animation.style"]                 = "off",
+    ["interface.toolbar.layout"]                  = "right",
+    ["interface.toolbar.auto_hide_toolbar"]       = "on_hover",
+    ["interface.tab_behavior.fill"]               = true,
+    ["interface.tabs.color"]                      = "always",
+    ["interface.tabs.count"]                      = 3,
+    ["interface.panes.density"]                   = "compact",
+    ["interface.panes.headers"]                   = "always_show",
+    ["interface.pane_padding.horizontal"]         = 10,
+    ["interface.pane_padding.vertical"]           = 5,
+    ["interface.active_panes.active_border"]      = false,
+    ["interface.active_panes.fade"]               = "both",
+    ["interface.active_panes.inactive_window"]    = true,
+    ["interface.splits_focus.focus_follows_mouse"] = true,
+
+    ["notifications.overview.position"]           = "top_right",
+
+    ["remote_hosts.ssh.agent"]                    = "gpg_agent",
+    ["developer.experimental.new_quick_switcher"] = true,
+  },
+
+  windows = {
+    font_family                 = "GeistMono NF",
+    font_size                   = 16,
+    font_ligatures              = true,
+    smooth_scrolling            = true,
+    show_cursor_trail           = false,
+    copy_on_select              = true,
+    copy_animation              = false,
+
+    tint_with_theme             = true,
+    disable_animations          = true,
+    tab_placement               = "right",
+    pane_style                  = "compact",
+    pane_header_visibility      = "always",
+    pane_padding_x              = 10,
+    pane_padding_y              = 5,
+    highlight_active_pane_edges = false,
+    focus_follows_mouse         = true,
+  },
+}

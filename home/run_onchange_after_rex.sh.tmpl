@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+{{ if ne .chezmoi.os "windows" -}}
+{{- $palette := includeTemplate "theme-palette" . | fromYaml -}}
+# {{ include "dot_config/rex/init.lua" | sha256sum }}
+# {{ includeTemplate "dot_config/rex/settings.lua.tmpl" . | sha256sum }}
+set -euo pipefail
+
+# Named by title because Rex names an imported theme after its file.
+themes="$HOME/.config/rex/themes"
+mkdir -p "$themes"
+cat >"$themes/{{ .theme.light.title }}" <<'EOF'
+{{ includeTemplate "ghostty-theme" $palette.light -}}
+EOF
+cat >"$themes/{{ .theme.dark.title }}" <<'EOF'
+{{ includeTemplate "ghostty-theme" $palette.dark -}}
+EOF
+
+command -v rex >/dev/null || exit 0
+rex --autostart=false config reload 2>/dev/null || exit 0
+
+platform={{ if eq .chezmoi.os "darwin" }}macos{{ else }}{{ .chezmoi.os }}{{ end }}
+client=$(rex client ls --json 2>/dev/null | jq -r --arg p "$platform" 'first(.clients[] | select(.info.platform == $p) | .client_id) // empty')
+if [ -n "$client" ]; then
+	rex -C "$client" do apply_settings themes_dir="$themes"
+else
+	echo "rex: no $platform client connected; open Rex and run: rex do apply_settings" >&2
+fi
+{{ end -}}

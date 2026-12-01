@@ -17,6 +17,7 @@ AppData
 Wingetfile
 run_onchange_before_winget.ps1
 run_onchange_shortcuts.ps1
+run_onchange_after_rex.ps1
 {{ else if eq .chezmoi.os "windows" -}}
 *
 !.config
@@ -26,6 +27,7 @@ run_onchange_shortcuts.ps1
 !Documents
 !run_onchange_before_winget.ps1
 !run_onchange_shortcuts.ps1
+!run_onchange_after_rex.ps1
 {{ else -}}
 .config/kitty
 Library/
@@ -36,6 +38,7 @@ AppData
 Wingetfile
 run_onchange_before_winget.ps1
 run_onchange_shortcuts.ps1
+run_onchange_after_rex.ps1
 {{ if $wsl -}}
 .config/ghostty
 .config/sway

@@ -35,7 +35,31 @@ rex.action{
 rex.bind("ctrl+shift+r", "font_up_2")
 rex.bind("ctrl+shift+n", "font_down_2")
 
-rex.bind("shift+enter", function()
-  rex.block.call("com.superlogical.terminal", "write", { data = "\27\r" })
-  return true
-end)
+-- init.lua has no client while it loads, so settings go through this action, which chezmoi runs after each change.
+-- themes_dir: the client reads theme files on its own machine, which may not be this server's.
+local settings = require("settings")
+local config_dir = debug.getinfo(1, "S").source:match("^@?(.*)[/\\]")
+rex.action{
+  name  = "apply_settings",
+  title = "Apply Settings from settings.lua",
+  args  = { themes_dir = "string?" },
+  run   = function(ctx, args)
+    local found = rex.call("client.inspect", { client_id = ctx.client_id })
+    local platform = found and found.client.info.platform
+    local wanted = settings[platform]
+    if not wanted then
+      return "no settings for platform " .. tostring(platform)
+    end
+
+    local dir = args and args.themes_dir or config_dir .. package.config:sub(1, 1) .. "themes"
+    local sep = dir:find("\\", 1, true) and "\\" or "/"
+    -- Imported first: the palette settings only accept themes Rex already knows.
+    for _, title in ipairs(settings.themes) do
+      rex.client.queue("client.theme.import", { path = dir .. sep .. title })
+    end
+    for key, value in pairs(wanted) do
+      rex.client.queue("client.setting." .. key, { value = value })
+    end
+    return platform
+  end,
+}

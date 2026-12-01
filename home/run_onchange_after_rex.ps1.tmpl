@@ -1,0 +1,30 @@
+{{ if eq .chezmoi.os "windows" -}}
+{{- $palette := includeTemplate "theme-palette" . | fromYaml -}}
+# {{ include "dot_config/rex/init.lua" | sha256sum }}
+# {{ includeTemplate "dot_config/rex/settings.lua.tmpl" . | sha256sum }}
+$ErrorActionPreference = "Stop"
+
+# Named by title because Rex names an imported theme after its file.
+$themes = Join-Path $env:APPDATA "rex\themes"
+New-Item -ItemType Directory -Force -Path $themes | Out-Null
+Set-Content -LiteralPath (Join-Path $themes "{{ .theme.light.title }}") -Value @'
+{{ includeTemplate "ghostty-theme" $palette.light | trim }}
+'@
+Set-Content -LiteralPath (Join-Path $themes "{{ .theme.dark.title }}") -Value @'
+{{ includeTemplate "ghostty-theme" $palette.dark | trim }}
+'@
+
+if (-not (Get-Command rex -ErrorAction SilentlyContinue)) { exit 0 }
+
+# Refused when the home server runs on another machine, which reads its own init.lua.
+try { rex --autostart=false config reload 2>$null } catch {}
+
+$client = (rex client ls --json | ConvertFrom-Json).clients |
+    Where-Object { $_.info.platform -eq "windows" } |
+    Select-Object -First 1
+if ($client) {
+    rex -C $client.client_id do apply_settings "themes_dir=$themes"
+} else {
+    Write-Warning "rex: no windows client connected; open Rex and run: rex do apply_settings themes_dir=$themes"
+}
+{{ end -}}
