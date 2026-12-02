@@ -1,10 +1,10 @@
 {{ if eq .chezmoi.os "windows" -}}
 {{- $palette := includeTemplate "theme-palette" . | fromYaml -}}
-# {{ include "dot_config/rex/init.lua" | sha256sum }}
+# {{ includeTemplate "dot_config/rex/init.lua.tmpl" . | sha256sum }}
 # {{ includeTemplate "dot_config/rex/settings.lua.tmpl" . | sha256sum }}
 $ErrorActionPreference = "Stop"
 
-# Named by title because Rex names an imported theme after its file.
+# Rex names each imported palette after its file and selects it by background.
 $themes = Join-Path $env:APPDATA "rex\themes"
 New-Item -ItemType Directory -Force -Path $themes | Out-Null
 Set-Content -LiteralPath (Join-Path $themes "{{ .theme.light.title }}") -Value @'
@@ -16,15 +16,31 @@ Set-Content -LiteralPath (Join-Path $themes "{{ .theme.dark.title }}") -Value @'
 
 if (-not (Get-Command rex -ErrorAction SilentlyContinue)) { exit 0 }
 
+# Inspect the clients without starting a server just to apply dotfiles.
+try { $clientsJson = rex --autostart=false client ls --json 2>$null } catch { exit 0 }
+if ($LASTEXITCODE -ne 0) { exit 0 }
+
 # Refused when the home server runs on another machine, which reads its own init.lua.
 try { rex --autostart=false config reload 2>$null } catch {}
 
-$client = (rex client ls --json | ConvertFrom-Json).clients |
-    Where-Object { $_.info.platform -eq "windows" } |
+$client = ($clientsJson | ConvertFrom-Json).clients |
+    Where-Object { $_.info.kind -eq "app" -and $_.info.platform -eq "windows" -and $_.connection_state -eq "connected" } |
     Select-Object -First 1
-if ($client) {
-    rex -C $client.client_id do apply_settings "themes_dir=$themes"
+if (-not $client) {
+    Write-Warning "Open Rex and choose 'Apply Settings from settings.lua' in the command palette."
+    exit 0
+}
+
+$result = & {
+    # Windows PowerShell treats redirected native stderr as a PowerShell error.
+    $ErrorActionPreference = "Continue"
+    rex --autostart=false -C $client.client_id do apply_settings "themes_dir=$themes" 2>&1
+}
+if ($LASTEXITCODE -eq 0) {
+    $result
+} elseif ($result -match 'Rex is not accepting actions') {
+    Write-Warning "Choose 'Apply Settings from settings.lua' in the Rex command palette."
 } else {
-    Write-Warning "rex: no windows client connected; open Rex and run: rex do apply_settings themes_dir=$themes"
+    throw ($result -join [Environment]::NewLine)
 }
 {{ end -}}

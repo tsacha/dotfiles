@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 {{ if ne .chezmoi.os "windows" -}}
 {{- $palette := includeTemplate "theme-palette" . | fromYaml -}}
-# {{ include "dot_config/rex/init.lua" | sha256sum }}
+# {{ includeTemplate "dot_config/rex/init.lua.tmpl" . | sha256sum }}
 # {{ includeTemplate "dot_config/rex/settings.lua.tmpl" . | sha256sum }}
 set -euo pipefail
 

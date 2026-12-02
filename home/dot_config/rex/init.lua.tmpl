@@ -12,9 +12,22 @@ rex.bind("alt+shift+p", "pane.split", { direction = "down" })
 rex.bind("alt+shift+s", "session.new")
 rex.bind("alt+shift+o", "session.switch")
 rex.bind("ctrl+shift+,", "session.rename")
+{{ if eq .chezmoi.os "windows" -}}
+rex.bind("ctrl+shift+s", "session.new")
+
+-- Windows defaults use Ctrl alone; let the focused terminal receive those keys.
+for _, key in ipairs({
+  "ctrl+c", "ctrl+d", "ctrl+f", "ctrl+k", "ctrl+n", "ctrl+p", "ctrl+v",
+  "ctrl+0", "ctrl+,", "ctrl+.", "ctrl+/", "ctrl+-", "ctrl+=",
+  "ctrl+[", "ctrl+]", "ctrl+home", "ctrl+end",
+  "ctrl+pageup", "ctrl+pagedown",
+}) do
+  rex.unbind(key)
+end
+{{ else -}}
 rex.bind("alt+tab", "session.next")
 rex.bind("alt+shift+tab", "session.previous")
-
+{{ end }}
 -- client.font.increase/decrease take no step, so queue them twice to match Ghostty's :2
 rex.action{
   name  = "font_up_2",
