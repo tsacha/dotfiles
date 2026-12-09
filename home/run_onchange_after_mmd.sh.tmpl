@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+{{ if ne .chezmoi.os "windows" -}}
+# {{ include "dot_local/share/mmd/package.json" | sha256sum }}
+set -euo pipefail
+
+command -v bun >/dev/null || exit 0
+bun install --cwd "$HOME/.local/share/mmd" --production
+{{ end -}}
