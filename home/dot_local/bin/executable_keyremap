@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Key remaps through hidutil: no Accessibility or Input Monitoring permission needed.
+# Mappings reset at reboot; the dotfiles.keyremap LaunchAgent runs this at login.
+# A per-device UserKeyMapping replaces the global one for that device,
+# so each device mapping repeats Caps Lock <-> Escape.
+set -euo pipefail
+
+key() { printf '0x7000000%02X' "$1"; }
+pair() { printf '{"HIDKeyboardModifierMappingSrc":%s,"HIDKeyboardModifierMappingDst":%s}' "$(key "$1")" "$(key "$2")"; }
+
+caps=0x39 escape=0x29 grave=0x35 non_us_backslash=0x64
+left_option=0xE2 left_command=0xE3 right_option=0xE6 right_command=0xE7
+
+swap_caps="$(pair $caps $escape),$(pair $escape $caps)"
+
+set_mapping() { # $1: matching dict ("" = every keyboard), $2: comma-separated pairs
+	local args=(property --set "{\"UserKeyMapping\":[$2]}")
+	[ -n "$1" ] && args=(property --matching "$1" "${args[@]:1}")
+	hidutil "${args[@]}" >/dev/null
+}
+
+set_mapping "" "$swap_caps"
+
+set_mapping '{"Product":"Apple Internal Keyboard / Trackpad"}' \
+	"$swap_caps,$(pair $right_command $right_option),$(pair $right_option $right_command)"
+
+for product_id in 50475 49948; do # Logitech keyboards
+	set_mapping "{\"VendorID\":1133,\"ProductID\":$product_id}" \
+		"$swap_caps,$(pair $left_command $left_option),$(pair $left_option $left_command),$(pair $non_us_backslash $grave)"
+done

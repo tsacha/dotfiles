@@ -147,8 +147,6 @@ cask "azure-cli"
 cask "gcloud-cli"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
-# Keyboard customiser
-cask "karabiner-elements"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
 # Plugin for AWS CLI to start and end sessions that connect to managed instances

@@ -93,8 +93,17 @@ chezmoi -S ~/Git/dotfiles verify
 
 ## 6. Réglages hors dotfiles
 
-- [ ] Karabiner-Elements : autorisations (extension système, surveillance des
-      entrées).
+- [x] Remaps clavier sans Karabiner : `~/.local/bin/keyremap` (hidutil) lancé
+      au login par le LaunchAgent `dotfiles.keyremap`, installé par
+      `chezmoi apply`. Aucune permission à donner. Caps↔Échap partout,
+      Cmd↔Option à droite sur le clavier interne, Cmd↔Option à gauche et
+      `§`→`` ` `` sur les claviers Logitech. Un clavier branché après le login
+      n'a pas ses remaps spécifiques : relancer `keyremap`.
+- [ ] Cmd+F7 (thème clair/sombre) : dans l'app Raccourcis, créer un raccourci
+      « Exécuter un script shell » avec
+      `PATH=/opt/homebrew/bin:$PATH ~/.scripts/theme_switch.sh`, lui donner le
+      raccourci clavier Cmd+F7, et activer Réglages › Avancé › « Autoriser
+      l'exécution des scripts ».
 - [ ] Shell par défaut : fish.
 
 ## 7. Vérification finale

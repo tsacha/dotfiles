@@ -31,10 +31,10 @@ run_onchange_after_rex.ps1
 {{ else -}}
 .config/kitty
 Library/
+.local/bin/keyremap
 .config/fish/conf.d/dotfiles_darwin.fish
 .ssh/config.d/gpg-agent
 Brewfile
-.config/karabiner
 AppData
 Wingetfile
 run_onchange_before_winget.ps1
