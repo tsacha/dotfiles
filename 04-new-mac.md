@@ -80,12 +80,13 @@ chezmoi -S ~/Git/dotfiles apply
 chezmoi -S ~/Git/dotfiles verify
 ```
 
-- [x] Brewfile, sauf `acli` (checksum refusé par Homebrew, à réessayer) et les
-      extensions VS Code (à relancer une fois `code` dans le `PATH`).
-- [x] `chezmoi apply` et `verify`. Si l'app Rex n'a aucune fenêtre ouverte, le
-      script Rex affiche un avertissement : ouvrir une fenêtre puis lancer
-      `rex do apply_settings themes_dir=$HOME/.config/rex/themes`.
-- [ ] Déconnexion / reconnexion.
+- [x] `brew bundle` : `code` doit être dans le `PATH` (`/opt/homebrew/bin/code`,
+      fourni par le cask) pour les extensions VS Code. Si une formule échoue sur
+      une somme de contrôle, regarder d'abord ce qui a été téléchargé (`file`
+      sur l'archive) : un filtrage web peut renvoyer une page HTML à la place.
+      Ne jamais contourner la vérification.
+- [x] `chezmoi apply` et `verify`.
+- [x] Redémarrage (déconnexion / reconnexion au minimum).
 
 ## 5. Configuration privée
 
@@ -103,26 +104,49 @@ Chaque fichier chiffré passe par la YubiKey (PIN dans pinentry-mac).
 
 - [x] Fait.
 
-## 6. Réglages hors dotfiles
+## 6. Ce que `chezmoi apply` met en place sur macOS
 
-- [x] Remaps clavier sans Karabiner : `~/.local/bin/keyremap` (hidutil) lancé
-      au login par le LaunchAgent `dotfiles.keyremap`, installé par
-      `chezmoi apply`. Aucune permission à donner. Caps↔Échap partout,
-      Cmd↔Option à droite sur le clavier interne, Cmd↔Option à gauche et
-      `§`→`` ` `` sur les claviers Logitech. Un clavier branché après le login
-      n'a pas ses remaps spécifiques : relancer `keyremap`.
-- [x] gpg-agent démarré au login par le LaunchAgent `dotfiles.gpg-agent`,
-      installé par `chezmoi apply`. Il le relance aussi dans la minute s'il
-      s'arrête. Sans lui, SSH ne trouve plus la YubiKey après un redémarrage.
-- [ ] Cmd+F7 (thème clair/sombre) : dans l'app Raccourcis, créer un raccourci
-      « Exécuter un script shell » avec
-      `PATH=/opt/homebrew/bin:$PATH ~/.scripts/theme_switch.sh`, lui donner le
-      raccourci clavier Cmd+F7, et activer Réglages › Avancé › « Autoriser
-      l'exécution des scripts ».
-- [x] Shell par défaut : fish, réglé par `chezmoi apply` (script
-      `run_once_after_default-shell`). Il ajoute fish à `/etc/shells` (sudo) et
-      lance `chsh` (mot de passe du compte).
+Rien à faire à la main, sauf les confirmations indiquées.
 
-## 7. Vérification finale
+- [x] **Réglages système** (`run_onchange_macos-defaults`) : layout Ergo-L
+      standard, Dock, trackpad, barre de menus, captures, raccourcis clavier,
+      pas de restauration des fenêtres.
+- [x] **Shell par défaut fish** (`run_once_after_default-shell`) : ajoute fish à
+      `/etc/shells` (sudo) et lance `chsh` (mot de passe du compte). Plugins
+      fisher installés par `run_once_fish.sh`.
+- [x] **Remaps clavier sans Karabiner** : `~/.local/bin/keyremap` (hidutil),
+      lancé au login par le LaunchAgent `dotfiles.keyremap`. Aucune permission
+      à donner. Caps↔Échap partout, Cmd↔Option à droite sur le clavier interne,
+      Cmd↔Option à gauche et `§`→`` ` `` sur les claviers Logitech. Un clavier
+      branché après le login n'a pas ses remaps spécifiques : relancer
+      `keyremap`.
+- [x] **gpg-agent toujours démarré** : LaunchAgent `dotfiles.gpg-agent`, au
+      login puis toutes les minutes (`gpgconf --launch`, sans effet si l'agent
+      tourne). Sans lui, SSH ne trouve plus la YubiKey après un redémarrage.
+- [x] **Cmd+F7 bascule le thème clair/sombre** : `chezmoi apply` compile
+      `~/.local/bin/hotkey` (Swift, `RegisterEventHotKey` : ni Accessibilité ni
+      Surveillance des entrées) et charge le LaunchAgent `dotfiles.hotkey`.
+      Demande les Command Line Tools (`swiftc`). À la première bascule,
+      accepter « hotkey veut contrôler System Events ». Vérifier :
+      `launchctl print gui/$(id -u)/dotfiles.hotkey | grep state`.
+- [x] **Rex** : police GeistMono Nerd Font Mono, thèmes Rose Pine / Rose Pine
+      Dawn et réglages de `~/.config/rex/settings.lua`, appliqués par
+      `~/.local/bin/rex-apply-settings`. Si l'app Rex n'a pas encore de fenêtre,
+      le script laisse `~/.config/rex/.apply-pending` et le premier terminal Rex
+      ouvert réapplique les réglages (`conf.d/rex.fish`). À la main :
+      `rex-apply-settings`.
+- [x] **fish** : la config publique vient de `~/.config/fish`, les `conf.d`
+      privés de `cms apply`. `fish_variables` n'est pas versionné : les
+      variables universelles viennent de `conf.d`.
 
-- [ ] `brew bundle check`, `chezmoi verify`, signature git, accès SSH.
+## 7. Réglages à la main
+
+- [ ] Rex : largeur de la barre latérale, à la souris.
+
+## 8. Vérification finale
+
+- [x] `brew bundle check --file=~/Git/dotfiles/home/Brewfile`
+- [x] `chezmoi -S ~/Git/dotfiles verify`
+- [x] `ssh -T git@github.com` dans un shell sans `SSH_AUTH_SOCK` (passe par
+      `IdentityAgent`)
+- [ ] Commit signé depuis le nouveau Mac
