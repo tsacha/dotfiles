@@ -53,6 +53,7 @@ gpg --card-status
 printf 'fetch\nquit\n' | gpg --no-tty --command-fd 0 --edit-card
 gpg --list-secret-keys
 ssh-add -L
+ssh -o StrictHostKeyChecking=accept-new -T git@codeberg.org
 ssh -o StrictHostKeyChecking=accept-new -T git@github.com
 ```
 
@@ -76,7 +77,8 @@ même onglet pour l'étape suivante.
 ```bash
 brew install chezmoi
 mkdir -p ~/Git
-git clone git@github.com:tsacha/dotfiles.git ~/Git/dotfiles
+git clone ssh://git@codeberg.org/tsacha/dotfiles.git ~/Git/dotfiles
+git -C ~/Git/dotfiles remote add gh git@github.com:tsacha/dotfiles.git
 brew bundle --file=~/Git/dotfiles/home/Brewfile
 chezmoi -S ~/Git/dotfiles apply
 chezmoi -S ~/Git/dotfiles verify
@@ -89,6 +91,7 @@ Dans un nouveau terminal : `chezmoi apply` a passé le shell à fish, qui règle
 
 ```fish
 git clone ssh://git@codeberg.org/tsacha/security ~/Git/security
+git -C ~/Git/security remote add gh git@github.com:tsacha/security.git
 cms apply
 ```
 
