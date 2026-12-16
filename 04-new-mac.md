@@ -99,6 +99,9 @@ chezmoi -S ~/Git/dotfiles verify
       Cmd↔Option à droite sur le clavier interne, Cmd↔Option à gauche et
       `§`→`` ` `` sur les claviers Logitech. Un clavier branché après le login
       n'a pas ses remaps spécifiques : relancer `keyremap`.
+- [x] gpg-agent démarré au login par le LaunchAgent `dotfiles.gpg-agent`,
+      installé par `chezmoi apply`. Il le relance aussi dans la minute s'il
+      s'arrête. Sans lui, SSH ne trouve plus la YubiKey après un redémarrage.
 - [ ] Cmd+F7 (thème clair/sombre) : dans l'app Raccourcis, créer un raccourci
       « Exécuter un script shell » avec
       `PATH=/opt/homebrew/bin:$PATH ~/.scripts/theme_switch.sh`, lui donner le

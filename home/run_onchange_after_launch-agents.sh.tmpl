@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+{{ if eq .chezmoi.os "darwin" -}}
+# {{ include "dot_local/bin/executable_keyremap" | sha256sum }}
+# {{ include "Library/LaunchAgents/dotfiles.keyremap.plist.tmpl" | sha256sum }}
+# {{ include "Library/LaunchAgents/dotfiles.gpg-agent.plist" | sha256sum }}
+set -euo pipefail
+
+for label in dotfiles.keyremap dotfiles.gpg-agent; do
+	launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
+	launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/$label.plist"
+done
+{{ end -}}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>dotfiles.gpg-agent</string>
+	<!-- gpg-agent only starts when gpg runs: without this, ssh finds a dead socket after a reboot. -->
+	<!-- gpgconf --launch is a no-op when the agent is up, so the interval restarts it only after a crash or a kill. -->
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/homebrew/bin/gpgconf</string>
+		<string>--launch</string>
+		<string>gpg-agent</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>60</integer>
+</dict>
+</plist>
