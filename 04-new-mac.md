@@ -1,0 +1,80 @@
+# Installation macOS (Apple Silicon)
+
+Installation d'un Mac neuf, de zéro. Chaque étape cochée a été faite et
+vérifiée.
+
+## 0. Prérequis (à la main)
+
+- [x] Layout Ergo-L standard (**sans angle-mod**) copié dans
+      `/Library/Keyboard Layouts/ergol.keylayout` puis sélectionné
+      (`French (Ergo-L)`).
+- [x] Rex installé, remote host activé.
+- [x] Session à distance (SSH) activée : Réglages › Général › Partage.
+
+## 1. Command Line Tools
+
+```bash
+xcode-select --install
+```
+
+Valider la fenêtre qui s'ouvre, puis vérifier avec `xcode-select -p`.
+
+- [x] Fait.
+
+## 2. Homebrew
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+```
+
+- [x] Fait.
+
+## 3. YubiKey / GPG / SSH
+
+Tout le reste passe par la YubiKey : les clones en SSH, le déchiffrement du
+dépôt `security`, les commits signés. On la configure donc avant de cloner quoi
+que ce soit. Les deux fichiers de config écrits ici seront ensuite repris par
+chezmoi.
+
+```bash
+brew install gnupg pinentry-mac
+mkdir -p ~/.gnupg && chmod 700 ~/.gnupg
+printf 'enable-ssh-support\npinentry-program /opt/homebrew/bin/pinentry-mac\ndefault-cache-ttl 600\nmax-cache-ttl 7200\n' > ~/.gnupg/gpg-agent.conf
+printf 'reader-port Yubico Yubi\ndisable-ccid\n' > ~/.gnupg/scdaemon.conf
+gpgconf --kill gpg-agent
+export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
+gpg --fetch-keys https://keys.openpgp.org/vks/v1/by-fingerprint/50C5DE2634B79DEA87206C8B27165D579CEB4919
+gpg --card-status
+gpg --list-secret-keys
+ssh-add -L
+ssh -o StrictHostKeyChecking=accept-new -T git@github.com
+```
+
+`gpg --list-secret-keys` doit afficher `sec#` et des sous-clés `ssb>` : les
+clés privées restent sur la YubiKey. `gpg --card-status` crée les stubs pour la
+carte branchée. Avec une autre YubiKey, il suffit de relancer la commande.
+`ssh -T` demande le PIN dans pinentry-mac.
+
+- [x] Fait.
+
+## 4. Dotfiles publics
+
+- [ ] `brew install chezmoi`
+- [ ] `git clone git@github.com:tsacha/dotfiles.git ~/Git/dotfiles`
+- [ ] `chezmoi -S ~/Git/dotfiles apply` (Brewfile + defaults système).
+- [ ] Déconnexion / reconnexion.
+
+## 5. Configuration privée
+
+- [ ] Cloner `security`, `cms apply -v`.
+
+## 6. Réglages hors dotfiles
+
+- [ ] Karabiner-Elements : autorisations (extension système, surveillance des
+      entrées).
+- [ ] Shell par défaut : fish.
+
+## 7. Vérification finale
+
+- [ ] `brew bundle check`, `chezmoi verify`, signature git, accès SSH.

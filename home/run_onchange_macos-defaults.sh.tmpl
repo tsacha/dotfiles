@@ -39,20 +39,26 @@ defaults write com.apple.dock wvous-tl-modifier -int 0
 defaults write com.apple.dock wvous-br-corner -int 1
 defaults write com.apple.dock wvous-br-modifier -int 0
 
-# Ergo-L (angle-mod) keyboard layout
-ergol_layout="/Library/Keyboard Layouts/ergol_angle_mod.keylayout"
-ergol_url="https://github.com/Nuclear-Squid/ergol/releases/download/ergol-v1.0.2/ergol_angle_mod.keylayout"
+# Ergo-L keyboard layout (standard, without angle-mod)
+ergol_layout="/Library/Keyboard Layouts/ergol.keylayout"
+ergol_url="https://github.com/Nuclear-Squid/ergol/releases/download/ergol-v1.0.2/ergol.keylayout"
+# Both variants are named "French (Ergo-L)": keeping the angle-mod file would leave two identical entries.
+if [ -f "/Library/Keyboard Layouts/ergol_angle_mod.keylayout" ]; then
+	sudo rm -f "/Library/Keyboard Layouts/ergol_angle_mod.keylayout"
+fi
 if [ ! -f "$ergol_layout" ]; then
 	tmp="$(mktemp)"
 	curl -fsSL -o "$tmp" "$ergol_url"
 	sudo install -m 644 "$tmp" "$ergol_layout"
 	rm -f "$tmp"
 fi
-# Enable and select it as the current layout ("French (Ergo-L)", id 0 in the file).
+# Enable and select it only when it is not enabled yet: -array-add appends a duplicate on every run.
 # A logout/login may be required for the switch to take full effect.
-defaults write com.apple.HIToolbox AppleEnabledInputSources -array-add \
-	'{ "InputSourceKind" = "Keyboard Layout"; "KeyboardLayout ID" = 0; "KeyboardLayout Name" = "French (Ergo-L)"; }'
-defaults write com.apple.HIToolbox AppleCurrentKeyboardLayoutInputSourceID -string "com.apple.keylayout.French (Ergo-L)"
+if ! defaults read com.apple.HIToolbox AppleEnabledInputSources 2>/dev/null | grep -q 'French (Ergo-L)'; then
+	defaults write com.apple.HIToolbox AppleEnabledInputSources -array-add \
+		'{ "InputSourceKind" = "Keyboard Layout"; "KeyboardLayout ID" = 0; "KeyboardLayout Name" = "French (Ergo-L)"; }'
+	defaults write com.apple.HIToolbox AppleCurrentKeyboardLayoutInputSourceID -string "org.unknown.keylayout.FrenchErgo-L"
+fi
 
 # Keyboard shortcuts (raw params = [char, keycode, modifier], reproduced verbatim)
 # id 29: screenshot -> clipboard
