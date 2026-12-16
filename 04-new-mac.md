@@ -119,7 +119,9 @@ Chaque fichier chiffré passe par la YubiKey (PIN dans pinentry-mac).
       `PATH=/opt/homebrew/bin:$PATH ~/.scripts/theme_switch.sh`, lui donner le
       raccourci clavier Cmd+F7, et activer Réglages › Avancé › « Autoriser
       l'exécution des scripts ».
-- [ ] Shell par défaut : fish.
+- [x] Shell par défaut : fish, réglé par `chezmoi apply` (script
+      `run_once_after_default-shell`). Il ajoute fish à `/etc/shells` (sudo) et
+      lance `chsh` (mot de passe du compte).
 
 ## 7. Vérification finale
 

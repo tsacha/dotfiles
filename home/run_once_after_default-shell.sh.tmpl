@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+{{ if ne .chezmoi.os "windows" -}}
+set -euo pipefail
+
+fish="$(command -v fish || true)"
+[ -n "$fish" ] || { echo "default-shell: fish is not installed" >&2; exit 1; }
+
+# chsh refuses a shell missing from /etc/shells, and Homebrew does not add its own.
+grep -qxF "$fish" /etc/shells || echo "$fish" | sudo tee -a /etc/shells >/dev/null
+
+{{ if eq .chezmoi.os "darwin" -}}
+current="$(dscl . -read "/Users/$USER" UserShell | awk '{print $2}')"
+{{- else -}}
+current="$(getent passwd "$USER" | cut -d: -f7)"
+{{- end }}
+[ "$current" = "$fish" ] || chsh -s "$fish"
+{{ end -}}
