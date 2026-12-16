@@ -56,6 +56,8 @@ brew "gnupg"
 brew "go"
 # Fast linters runner for Go
 brew "golangci-lint"
+# Task is a task runner/build tool that aims to be simpler and easier to use
+brew "go-task"
 # OpenTelemetry Collector distribution with programmable pipelines
 brew "grafana-alloy"
 # Like cURL, but for gRPC
@@ -102,12 +104,16 @@ brew "protobuf"
 brew "ripgrep"
 # Rust toolchain installer
 brew "rustup"
+# CLI for out-of-band management of Kubernetes nodes created by Talos
+brew "talosctl"
 # Terminal multiplexer
 brew "tmux"
 # Parser generator tool
 brew "tree-sitter-cli"
 # Markup-based typesetting system
 brew "typst"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
 # High-performance data structure server that primarily serves key/value workloads
 brew "valkey"
 # Tools for the WireGuard secure network tunnel
