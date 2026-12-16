@@ -12,8 +12,6 @@ brew "argocd"
 brew "aws-iam-authenticator"
 # Official Amazon AWS command-line interface
 brew "awscli"
-# Microsoft Azure CLI 2.0
-brew "azure-cli"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Incredibly fast JavaScript runtime, bundler, test runner, and package manager
@@ -143,6 +141,8 @@ cask "claude-code"
 # Web browser
 cask "firefox"
 cask "font-geist-mono-nerd-font"
+# Microsoft Azure CLI
+cask "azure-cli"
 # Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"
 # Terminal emulator that uses platform-native UI and GPU acceleration
