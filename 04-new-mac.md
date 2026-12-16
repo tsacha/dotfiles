@@ -60,9 +60,31 @@ carte branchée. Avec une autre YubiKey, il suffit de relancer la commande.
 
 ## 4. Dotfiles publics
 
-- [ ] `brew install chezmoi`
-- [ ] `git clone git@github.com:tsacha/dotfiles.git ~/Git/dotfiles`
-- [ ] `chezmoi -S ~/Git/dotfiles apply` (Brewfile + defaults système).
+Le Mac s'endort après une minute sur batterie. Pendant l'installation, le garder
+éveillé dans un onglet à part (fermer l'onglet pour revenir à la normale) :
+
+```bash
+caffeinate -dims
+```
+
+`chezmoi apply` n'installe pas le Brewfile : il le copie seulement dans
+`~/Brewfile`. Les scripts chezmoi ont besoin de fish et de bun, donc on lance
+`brew bundle` avant :
+
+```bash
+brew install chezmoi
+mkdir -p ~/Git
+git clone git@github.com:tsacha/dotfiles.git ~/Git/dotfiles
+brew bundle --file=~/Git/dotfiles/home/Brewfile
+chezmoi -S ~/Git/dotfiles apply
+chezmoi -S ~/Git/dotfiles verify
+```
+
+- [x] Brewfile, sauf `acli` (checksum refusé par Homebrew, à réessayer) et les
+      extensions VS Code (à relancer une fois `code` dans le `PATH`).
+- [x] `chezmoi apply` et `verify`. Si l'app Rex n'a aucune fenêtre ouverte, le
+      script Rex affiche un avertissement : ouvrir une fenêtre puis lancer
+      `rex do apply_settings themes_dir=$HOME/.config/rex/themes`.
 - [ ] Déconnexion / reconnexion.
 
 ## 5. Configuration privée
