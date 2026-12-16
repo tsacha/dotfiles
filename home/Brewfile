@@ -1,9 +1,11 @@
+tap "anthropics/tap", trusted: true
 tap "atlassian/acli", trusted: true
 tap "charmbracelet/tap"
 tap "datadog-labs/pack", trusted: true
 tap "hashicorp/tap"
 tap "janosmiko/tap"
 tap "lusingander/tap"
+tap "nklmilojevic/sofka", trusted: true
 # Static checker for GitHub Actions workflow files
 brew "actionlint"
 # GitOps Continuous Delivery for Kubernetes
@@ -74,6 +76,8 @@ brew "httpie"
 brew "ijq"
 # Kubernetes CLI To Manage Your Clusters In Style!
 brew "k9s"
+# Modern CLI for Apache Kafka
+brew "kaf"
 # Kubernetes command-line interface
 brew "kubernetes-cli"
 # Much more powerful alternative to kubectx and kubens
@@ -96,14 +100,22 @@ brew "openssh"
 brew "opentofu"
 # Pinentry for GPG on Mac
 brew "pinentry-mac"
+# Fast, disk space efficient package manager
+brew "pnpm"
 # Object-relational database system
 brew "postgresql@18", link: true
+# Code formatter for JavaScript, CSS, JSON, GraphQL, Markdown, YAML
+brew "prettier"
 # Protocol buffers (Google's data interchange format)
 brew "protobuf"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Rust toolchain installer
 brew "rustup"
+# Intuitive find & replace CLI
+brew "sd"
+# Editor of encrypted files
+brew "sops"
 # CLI for out-of-band management of Kubernetes nodes created by Talos
 brew "talosctl"
 # Terminal multiplexer
@@ -140,10 +152,14 @@ brew "hashicorp/tap/nomad", trusted: true
 brew "hashicorp/tap/vault", trusted: true
 # Lightning Fast Kubernetes navigator - keyboard-focused TUI for managing K8s clusters
 brew "janosmiko/tap/lfk", trusted: true
+# Kubernetes TUI, reimagined in Rust
+brew "nklmilojevic/sofka/sofka", trusted: true
 # Anthropic's official Claude AI desktop app
 cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code"
+# Voice and text chat software
+cask "discord"
 # Web browser
 cask "firefox"
 cask "font-geist-mono-nerd-font"
@@ -159,7 +175,11 @@ cask "obsidian"
 cask "session-manager-plugin"
 # Music streaming service
 cask "spotify"
+# Command-line interface for Vercel
+cask "vercel"
 # Open-source code editor
 cask "visual-studio-code"
+# CLI for the Claude Platform
+cask "anthropics/tap/ant", trusted: true
 vscode "anthropic.claude-code"
 vscode "vscodevim.vim"
