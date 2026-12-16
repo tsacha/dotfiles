@@ -112,6 +112,24 @@ Chaque fichier chiffré passe par la YubiKey (PIN dans pinentry-mac).
 
 - [x] Fait.
 
+### Claude Code
+
+La config globale (`~/.claude` : `settings.json`, `CLAUDE.md`, hooks, skills)
+vient du dépôt privé, avec `cms apply`. Ensuite :
+
+1. Lancer `claude` dans un terminal Rex, pas en SSH : le jeton va dans le
+   trousseau. Au premier lancement, Claude installe les plugins déclarés dans
+   `settings.json` (certains passent par SSH GitHub).
+2. `rex skill setup --session-naming` : skill `rex` et son hook. Sans
+   `--session-naming`, `settings.json` ne correspond plus à la source.
+3. Authentifier les MCP avec `/mcp`.
+
+Claude réécrit `settings.json` quand on change l'effort ou le thème :
+`cms re-add ~/.claude/settings.json` pour garder le changement, sinon
+`cms apply` l'écrase.
+
+- [x] Fait.
+
 ## 6. Ce que `chezmoi apply` met en place sur macOS
 
 Rien à faire à la main, sauf les confirmations indiquées.
