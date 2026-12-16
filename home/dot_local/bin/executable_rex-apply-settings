@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Applies ~/.config/rex/settings.lua and the themes to the Rex app running on this machine.
+# Client actions need an open Rex window, which a fresh install or a chezmoi apply run outside Rex may not have:
+# on failure this leaves a marker, and conf.d/rex.fish retries from the next Rex terminal.
+set -uo pipefail
+
+dir="$HOME/.config/rex"
+pending="$dir/.apply-pending"
+
+fail() {
+	echo "rex-apply-settings: $1; will retry from the next Rex terminal" >&2
+	touch "$pending"
+	exit 1
+}
+
+# Rex puts its CLI on PATH only inside its own terminals.
+rex=$(command -v rex) ||
+	rex="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"
+[ -x "$rex" ] || fail "rex not found"
+"$rex" --autostart=false config reload >/dev/null 2>&1 || fail "no Rex server running"
+
+case $(uname -s) in
+Darwin) platform=macos ;;
+Linux) platform=linux ;;
+*) platform=$(uname -s) ;;
+esac
+
+# An app on another machine that reaches this server over ssh is listed too, with sshd as its process.
+client=
+while IFS=$'\t' read -r id pid; do
+	case $(ps -o comm= -p "$pid" 2>/dev/null) in
+	"" | *sshd*) continue ;;
+	esac
+	client=$id
+	break
+done < <("$rex" client ls --json |
+	jq -r --arg p "$platform" '.clients[] | select(.info.kind == "app" and .info.platform == $p) | "\(.client_id)\t\(.principal.pid // "")"')
+[ -n "$client" ] || fail "no Rex app open on this machine"
+
+"$rex" -C "$client" do apply_settings themes_dir="$dir/themes" >/dev/null || fail "apply_settings failed"
+rm -f "$pending"

@@ -3,6 +3,7 @@
 {{- $palette := includeTemplate "theme-palette" . | fromYaml -}}
 # {{ includeTemplate "dot_config/rex/init.lua.tmpl" . | sha256sum }}
 # {{ includeTemplate "dot_config/rex/settings.lua.tmpl" . | sha256sum }}
+# {{ include "dot_local/bin/executable_rex-apply-settings" | sha256sum }}
 set -euo pipefail
 
 # Named by title because Rex names an imported theme after its file.
@@ -15,16 +16,6 @@ cat >"$themes/{{ .theme.dark.title }}" <<'EOF'
 {{ includeTemplate "ghostty-theme" $palette.dark -}}
 EOF
 
-command -v rex >/dev/null || exit 0
-rex --autostart=false config reload 2>/dev/null || exit 0
-
-platform={{ if eq .chezmoi.os "darwin" }}macos{{ else }}{{ .chezmoi.os }}{{ end }}
-client=$(rex client ls --json 2>/dev/null | jq -r --arg p "$platform" 'first(.clients[] | select(.info.platform == $p) | .client_id) // empty')
-if [ -n "$client" ]; then
-	# An app with no window open refuses client actions: warn instead of failing the whole apply.
-	rex -C "$client" do apply_settings themes_dir="$themes" ||
-		echo "rex: apply_settings failed; open a Rex window and run: rex do apply_settings themes_dir=$themes" >&2
-else
-	echo "rex: no $platform client connected; open Rex and run: rex do apply_settings" >&2
-fi
+# Warns and leaves a marker for the next Rex terminal when the app cannot take the settings yet.
+"$HOME/.local/bin/rex-apply-settings" || true
 {{ end -}}
