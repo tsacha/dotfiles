@@ -32,6 +32,7 @@ run_onchange_after_rex.ps1
 .config/kitty
 Library/
 .config/fish/conf.d/dotfiles_darwin.fish
+.ssh/config.d/gpg-agent
 Brewfile
 .config/karabiner
 AppData
