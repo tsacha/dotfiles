@@ -88,6 +88,14 @@ chezmoi -S ~/Git/dotfiles verify
 - [x] `chezmoi apply` et `verify`.
 - [x] Redémarrage (déconnexion / reconnexion au minimum).
 
+Le Brewfile couvre aussi les outils repris d'une installation précédente
+(pnpm, sd, prettier pour conform.nvim, kaf, sops, sofka, casks ant, vercel,
+discord). Hors Homebrew, à la main si besoin : les outils `uv tool` et les
+wrappers propres à un projet.
+
+`chezmoi` n'a pas de source par défaut sur cette machine : toujours passer
+`-S ~/Git/dotfiles` (ou l'alias fish).
+
 ## 5. Configuration privée
 
 Le shell est encore zsh : `SSH_AUTH_SOCK` n'est réglé que par la config fish.

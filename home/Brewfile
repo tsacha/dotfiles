@@ -1,10 +1,8 @@
 tap "anthropics/tap", trusted: true
 tap "atlassian/acli", trusted: true
-tap "charmbracelet/tap"
 tap "datadog-labs/pack", trusted: true
 tap "hashicorp/tap"
 tap "janosmiko/tap"
-tap "lusingander/tap"
 tap "nklmilojevic/sofka", trusted: true
 # Static checker for GitHub Actions workflow files
 brew "actionlint"
