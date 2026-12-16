@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+{{ if eq .chezmoi.os "darwin" -}}
+# {{ include "Library/LaunchAgents/dotfiles.hotkey.plist.tmpl" | sha256sum }}
+# Global hotkeys through Carbon RegisterEventHotKey: unlike Karabiner or skhd,
+# no Accessibility or Input Monitoring permission is needed.
+# Usage: hotkey <modifiers+key> <shell command> [<modifiers+key> <shell command>...]
+set -euo pipefail
+
+command -v swiftc >/dev/null || { echo "hotkey: swiftc missing, run xcode-select --install" >&2; exit 0; }
+
+src="$(mktemp -d)"
+trap 'rm -rf "$src"' EXIT
+cat >"$src/main.swift" <<'EOF'
+import AppKit
+import Carbon.HIToolbox
+
+let keys: [String: Int] = [
+	"f1": kVK_F1, "f2": kVK_F2, "f3": kVK_F3, "f4": kVK_F4, "f5": kVK_F5, "f6": kVK_F6,
+	"f7": kVK_F7, "f8": kVK_F8, "f9": kVK_F9, "f10": kVK_F10, "f11": kVK_F11, "f12": kVK_F12,
+	"f13": kVK_F13, "f14": kVK_F14, "f15": kVK_F15, "f16": kVK_F16, "f17": kVK_F17,
+	"f18": kVK_F18, "f19": kVK_F19, "f20": kVK_F20,
+]
+let modifiers: [String: Int] = ["cmd": cmdKey, "shift": shiftKey, "alt": optionKey, "ctrl": controlKey]
+
+func fail(_ message: String) -> Never {
+	FileHandle.standardError.write("hotkey: \(message)\n".data(using: .utf8)!)
+	exit(64)
+}
+
+var commands: [UInt32: String] = [:]
+let args = Array(CommandLine.arguments.dropFirst())
+if args.isEmpty || args.count % 2 != 0 { fail("usage: hotkey <mods+key> <command> ...") }
+
+var eventType = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
+InstallEventHandler(GetApplicationEventTarget(), { _, event, _ in
+	var id = EventHotKeyID()
+	GetEventParameter(event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID),
+		nil, MemoryLayout<EventHotKeyID>.size, nil, &id)
+	if let command = commands[id.id] {
+		let process = Process()
+		process.executableURL = URL(fileURLWithPath: "/bin/sh")
+		process.arguments = ["-c", command]
+		try? process.run()
+	}
+	return noErr
+}, 1, &eventType, nil, nil)
+
+for i in stride(from: 0, to: args.count, by: 2) {
+	var mask = 0
+	var keyCode: Int?
+	// A keycode can be given as a number, for keys missing from the table.
+	for part in args[i].lowercased().split(separator: "+").map(String.init) {
+		if let m = modifiers[part] { mask |= m } else { keyCode = keys[part] ?? Int(part) }
+	}
+	guard let code = keyCode else { fail("unknown key in \(args[i])") }
+	let id = UInt32(i / 2 + 1)
+	var ref: EventHotKeyRef?
+	let status = RegisterEventHotKey(UInt32(code), UInt32(mask), EventHotKeyID(signature: OSType(0x686B6579), id: id),
+		GetApplicationEventTarget(), 0, &ref)
+	if status != noErr { fail("cannot register \(args[i]) (status \(status))") }
+	commands[id] = args[i + 1]
+}
+
+NSApplication.shared.setActivationPolicy(.prohibited)
+NSApp.run()
+EOF
+
+mkdir -p "$HOME/.local/bin"
+swiftc -O -swift-version 5 -o "$src/hotkey" "$src/main.swift"
+install -m 755 "$src/hotkey" "$HOME/.local/bin/hotkey"
+
+label=dotfiles.hotkey
+launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
+launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/$label.plist"
+{{ end -}}
