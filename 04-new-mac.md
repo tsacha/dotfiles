@@ -89,7 +89,19 @@ chezmoi -S ~/Git/dotfiles verify
 
 ## 5. Configuration privée
 
-- [ ] Cloner `security`, `cms apply -v`.
+Le shell est encore zsh : `SSH_AUTH_SOCK` n'est réglé que par la config fish.
+On le règle à la main pour le clone.
+
+```bash
+gpgconf --launch gpg-agent
+export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
+git clone ssh://git@codeberg.org/tsacha/security ~/Git/security
+fish -c 'cms apply'
+```
+
+Chaque fichier chiffré passe par la YubiKey (PIN dans pinentry-mac).
+
+- [x] Fait.
 
 ## 6. Réglages hors dotfiles
 
