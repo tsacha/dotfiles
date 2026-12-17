@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 # Key remaps through hidutil: no Accessibility or Input Monitoring permission needed.
 # Mappings reset at reboot; the dotfiles.keyremap LaunchAgent runs this at login.
-# A per-device UserKeyMapping replaces the global one for that device,
-# so each device mapping repeats Caps Lock <-> Escape.
+#
+# External keyboards run on DriverKit (AppleUserHIDEventDriver): their keyboard filter
+# ignores a per-device mapping and only takes the global one, read when the keyboard
+# connects. So the external-keyboard remaps (Logitech, Windows layout) are global; the
+# system keeps them for keyboards that connect or reconnect later, Bluetooth included.
+# The internal keyboard takes a per-device mapping, which replaces the global one, so
+# it repeats Caps Lock <-> Escape.
 set -euo pipefail
 
 key() { printf '0x7000000%02X' "$1"; }
@@ -19,12 +24,8 @@ set_mapping() { # $1: matching dict ("" = every keyboard), $2: comma-separated p
 	hidutil "${args[@]}" >/dev/null
 }
 
-set_mapping "" "$swap_caps"
+set_mapping "" \
+	"$swap_caps,$(pair $left_command $left_option),$(pair $left_option $left_command),$(pair $non_us_backslash $grave)"
 
 set_mapping '{"Product":"Apple Internal Keyboard / Trackpad"}' \
 	"$swap_caps,$(pair $right_command $right_option),$(pair $right_option $right_command)"
-
-for product_id in 50475 49948; do # Logitech keyboards
-	set_mapping "{\"VendorID\":1133,\"ProductID\":$product_id}" \
-		"$swap_caps,$(pair $left_command $left_option),$(pair $left_option $left_command),$(pair $non_us_backslash $grave)"
-done
