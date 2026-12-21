@@ -44,10 +44,9 @@ La sortie de `gpg --list-secret-keys` doit afficher `sec#` et les sous-clés
 
 ## Layout Ergol
 
-```bash
-sudo curl -fsSL -o /usr/share/X11/xkb/symbols/ergol_anglemod \
-  https://github.com/Nuclear-Squid/ergol/releases/download/ergol-v1.0.2/ergol_angle_mod.xkb_symbols
-```
+Ergo-L est disponible nativement dans les versions récentes de
+`xkeyboard-config`. Sélectionner la disposition `French (Ergo-L)` (`fr` avec
+la variante `ergol`) dans les réglages du bureau.
 
 ## Imprimante et scanner
 

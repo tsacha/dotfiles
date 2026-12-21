@@ -11,7 +11,8 @@ spawn-at-startup "awww-daemon"
 input {
     keyboard {
         xkb {
-            layout "ergol_anglemod"
+            layout "fr"
+            variant "ergol"
             options "caps:escape,altwin:swap_alt_win"
         }
         numlock

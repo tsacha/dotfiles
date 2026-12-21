@@ -110,7 +110,7 @@ bindsym $mod+F7 exec $HOME/.scripts/theme_switch.sh
 bindsym $mod+F8 exec $HOME/.scripts/audio_switch.sh
 bindsym $mod+F9 exec $HOME/.scripts/brightness.sh decrease 10
 bindsym $mod+F10 exec $HOME/.scripts/brightness.sh increase 10
-bindsym $mod+F11 exec swaymsg output DP-6 hdr toggle
+bindsym $mod+F11 exec swaymsg output DP-5 hdr toggle
 
 font pango:Geist Mono 12
 title_align center
@@ -153,24 +153,25 @@ client.unfocused        $base $base $subtle $accent $accent
 client.urgent           $critical $critical $base $critical $critical
 
 input "type:keyboard" {
-  xkb_layout ergol_anglemod
+  xkb_layout fr
+  xkb_variant ergol
   xkb_options caps:escape,altwin:swap_lalt_lwin
 }
-output DP-5 mode 1920x1080@143.981003Hz scale 1 pos 0 0
-output DP-6 mode 3440x1440@143.923004Hz scale 1 pos 0 1080 render_bit_depth 10
+output DP-4 mode 1920x1080@143.981003Hz scale 1 pos 0 0
+output DP-5 mode 3440x1440@143.923004Hz scale 1 pos 0 1080 render_bit_depth 10
 
 output * adaptive_sync on
 
-workspace 1 output DP-6
-workspace 2 output DP-6
-workspace 3 output DP-6
-workspace 4 output DP-6
-workspace 5 output DP-6
-workspace 6 output DP-6
-workspace 7 output DP-6
-workspace 8 output DP-6
-workspace 9 output DP-6
-workspace 10 output DP-6
+workspace 1 output DP-5
+workspace 2 output DP-5
+workspace 3 output DP-5
+workspace 4 output DP-5
+workspace 5 output DP-5
+workspace 6 output DP-5
+workspace 7 output DP-5
+workspace 8 output DP-5
+workspace 9 output DP-5
+workspace 10 output DP-5
 
 exec awww-daemon
 exec systemctl --user start gpg-agent-ssh.socket
