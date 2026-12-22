@@ -77,6 +77,17 @@ if ! defaults read com.apple.HIToolbox AppleEnabledInputSources 2>/dev/null | gr
 	defaults write com.apple.HIToolbox AppleCurrentKeyboardLayoutInputSourceID -string "org.unknown.keylayout.FrenchErgo-L"
 fi
 
+# Touch ID for sudo. The MDM baseline (/etc/sudoers.d/mscp) sets timestamp_timeout=0, so sudo
+# asks on every call: Touch ID makes that bearable without loosening the timeout.
+# sudo_local, unlike /etc/pam.d/sudo, survives macOS updates.
+sudo_local_line="auth       sufficient     pam_tid.so"
+if ! grep -qxF "$sudo_local_line" /etc/pam.d/sudo_local 2>/dev/null; then
+	tmp="$(mktemp)"
+	printf '%s\n' "$sudo_local_line" >"$tmp"
+	sudo install -o root -g wheel -m 444 "$tmp" /etc/pam.d/sudo_local
+	rm -f "$tmp"
+fi
+
 # Keyboard shortcuts. params = [char, keycode, modifiers], as macOS stores them.
 # Written as XML: the {enabled=1;...} form stores strings instead of a boolean and integers.
 hotkey() { # id, true|false, char, keycode, modifiers
