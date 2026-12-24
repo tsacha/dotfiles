@@ -22,6 +22,7 @@
 .config/kglobalshortcutsrc
 .config/systemd/user/default.target.wants/xwayland-satellite.service
 .config/systemd/user/xwayland-satellite.service
+.config/systemd/user/syncthing.service
 .config/systemd/user/gpg-agent-native-disable.service
 .config/tmux/rose-pine-theme.conf
 .config/tmux/sessions.fish
