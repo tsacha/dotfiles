@@ -40,13 +40,13 @@ function fish_right_prompt
         set k8s_ns "/$k8s_ns"
     end
 
-    set -l ctx_color 4481d0
+    set -l ctx_color $__kube_color_default
     if string match -q "*prod*" "$k8s_context"
-        set ctx_color ff5252
+        set ctx_color $__kube_color_prod
     else if string match -q "*dev*" "$k8s_context"
-        set ctx_color 7ed321
+        set ctx_color $__kube_color_dev
     else if string match -q "*shared*" "$k8s_context"
-        set ctx_color a389d4
+        set ctx_color $__kube_color_shared
     end
 
     set_color $ctx_color

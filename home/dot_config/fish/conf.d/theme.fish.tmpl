@@ -21,6 +21,12 @@ function __theme_apply --argument-names scheme
             set -g fish_pager_color_selected_completion {{ trimPrefix "#" $c.black1 }}
             set -g fish_pager_color_selected_description {{ trimPrefix "#" $c.black2 }}
             set -g fish_pager_color_selected_background --background={{ trimPrefix "#" $c.white }}
+
+            # Read by fish_right_prompt in prompt.fish.
+            set -g __kube_color_default {{ trimPrefix "#" $c.blue }}
+            set -g __kube_color_prod {{ trimPrefix "#" $c.red }}
+            set -g __kube_color_dev {{ trimPrefix "#" $c.green }}
+            set -g __kube_color_shared {{ trimPrefix "#" $c.magenta }}
 {{- $blue := includeTemplate "hex2rgb" $c.blue -}}
 {{- $cyan := includeTemplate "hex2rgb" $c.cyan -}}
 {{- $green := includeTemplate "hex2rgb" $c.green -}}
