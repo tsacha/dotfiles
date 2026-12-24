@@ -122,6 +122,8 @@ brew "tmux"
 brew "tree-sitter-cli"
 # Markup-based typesetting system
 brew "typst"
+# Extremely fast Python type checker, written in Rust
+brew "ty"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
 # High-performance data structure server that primarily serves key/value workloads
