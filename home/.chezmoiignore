@@ -4,7 +4,6 @@
 .config/environment.d
 .config/fuzzel
 .config/kanata
-.config/kglobalshortcutsrc
 .config/mako
 .config/sway
 .config/systemd
@@ -53,7 +52,6 @@ rex.ps1
 .config/mako
 .config/fuzzel
 .config/environment.d
-.config/kglobalshortcutsrc
 .config/yubikey-touch-detector
 .local/share/applications
 .config/kanata

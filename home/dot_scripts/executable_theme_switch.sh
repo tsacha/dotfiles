@@ -55,40 +55,28 @@ if [[ -n ${WSL_DISTRO_NAME:-} || -n ${WSL_INTEROP:-} ]]; then
 fi
 
 if [ "$(uname)" != "Darwin" ]; then
-	if [[ ${XDG_CURRENT_DESKTOP:-} == *"KDE"* ]]; then
-		current_theme=$(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage)
-		if [ "$current_theme" == "org.kde.breezedark.desktop" ]; then
-			plasma-apply-lookandfeel -a org.kde.breeze.desktop
-			scheme=light
-		else
-			plasma-apply-lookandfeel -a org.kde.breezedark.desktop
-			scheme=dark
-		fi
-		publish_scheme
-	else
-		if [ "$(gsettings get org.gnome.desktop.interface color-scheme)" == "'prefer-light'" ]; then
-			gsettings set org.gnome.desktop.interface color-scheme \'prefer-dark\'
-			gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
-			set_wallpaper "$HOME/.wallpapers/dark.jpg"
-			scheme=dark
-		elif [ "$(gsettings get org.gnome.desktop.interface color-scheme)" == "'prefer-dark'" ]; then
-			gsettings set org.gnome.desktop.interface color-scheme \'prefer-light\'
-			gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
-			set_wallpaper "$HOME/.wallpapers/light.png"
-			scheme=light
-		elif [ "$(gsettings get org.gnome.desktop.interface color-scheme)" == "'default'" ]; then
-			gsettings set org.gnome.desktop.interface color-scheme \'prefer-light\'
-			gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
-			set_wallpaper "$HOME/.wallpapers/light.png"
-			scheme=light
-		fi
-		apply_theme \
-			~/.config/sway/config.d/theme-colors \
-			~/.config/niri/layout.kdl \
-			~/.config/mako/config \
-			~/.config/fuzzel/fuzzel.ini
-		[ -n "${SWAYSOCK:-}" ] && swaymsg reload
+	if [ "$(gsettings get org.gnome.desktop.interface color-scheme)" == "'prefer-light'" ]; then
+		gsettings set org.gnome.desktop.interface color-scheme \'prefer-dark\'
+		gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
+		set_wallpaper "$HOME/.wallpapers/dark.jpg"
+		scheme=dark
+	elif [ "$(gsettings get org.gnome.desktop.interface color-scheme)" == "'prefer-dark'" ]; then
+		gsettings set org.gnome.desktop.interface color-scheme \'prefer-light\'
+		gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
+		set_wallpaper "$HOME/.wallpapers/light.png"
+		scheme=light
+	elif [ "$(gsettings get org.gnome.desktop.interface color-scheme)" == "'default'" ]; then
+		gsettings set org.gnome.desktop.interface color-scheme \'prefer-light\'
+		gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
+		set_wallpaper "$HOME/.wallpapers/light.png"
+		scheme=light
 	fi
+	apply_theme \
+		~/.config/sway/config.d/theme-colors \
+		~/.config/niri/layout.kdl \
+		~/.config/mako/config \
+		~/.config/fuzzel/fuzzel.ini
+	[ -n "${SWAYSOCK:-}" ] && swaymsg reload
 else
 	osascript -e 'tell app "System Events" to tell appearance preferences to set dark mode to not dark mode'
 	if [ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" = Dark ]; then

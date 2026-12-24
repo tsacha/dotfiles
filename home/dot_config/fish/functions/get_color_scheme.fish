@@ -14,12 +14,6 @@ function get_color_scheme
                 else
                     echo light
                 end
-            else if string match -q '*KDE*' -- "$XDG_CURRENT_DESKTOP"; and command -q kreadconfig6
-                if kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage | string match -q '*dark*'
-                    echo dark
-                else
-                    echo light
-                end
             else if command -q gsettings
                 if test "$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null | string trim)" = "'prefer-dark'"
                     echo dark

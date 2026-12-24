@@ -19,6 +19,7 @@
 .config/k9s/skins/rose-pine.yaml
 .config/sesh
 .config/sway/config.d/rose-pine-colors
+.config/kglobalshortcutsrc
 .config/systemd/user/gpg-agent-native-disable.service
 .config/tmux/rose-pine-theme.conf
 .config/tmux/sessions.fish
