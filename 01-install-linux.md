@@ -34,8 +34,9 @@ sudo systemctl enable --now pcscd.service
 gpg --fetch-keys https://keys.openpgp.org/vks/v1/by-fingerprint/50C5DE2634B79DEA87206C8B27165D579CEB4919
 gpg --card-status
 gpg --list-secret-keys
+ssh -T git@codeberg.org
 ssh -T git@github.com
-git -C ~/Git/dotfiles remote set-url origin git@github.com:tsacha/dotfiles.git
+git -C ~/Git/dotfiles remote set-url origin ssh://git@codeberg.org/tsacha/dotfiles.git
 git -C ~/Git/dotfiles remote add gh git@github.com:tsacha/dotfiles.git
 ```
 
@@ -76,7 +77,8 @@ Cloner le dépôt `security`, puis lancer Fish pour disposer de l'alias `cms`
 installé par les dotfiles :
 
 ```bash
-git clone git@github.com:tsacha/security.git ~/Git/security
+git clone ssh://git@codeberg.org/tsacha/security ~/Git/security
+git -C ~/Git/security remote add gh git@github.com:tsacha/security.git
 fish
 ```
 

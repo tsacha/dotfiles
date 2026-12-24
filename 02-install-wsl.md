@@ -69,6 +69,7 @@ gpg --card-status
 gpg --fetch-keys https://keys.openpgp.org/vks/v1/by-fingerprint/50C5DE2634B79DEA87206C8B27165D579CEB4919
 gpg --card-status
 ssh-add -L
+ssh -T git@codeberg.org
 ssh -T git@github.com
 ```
 
@@ -76,7 +77,7 @@ ssh -T git@github.com
 
 ```powershell
 New-Item -ItemType Directory -Force $env:USERPROFILE\Git
-git clone git@github.com:tsacha/dotfiles.git $env:USERPROFILE\Git\dotfiles
+git clone ssh://git@codeberg.org/tsacha/dotfiles.git $env:USERPROFILE\Git\dotfiles
 git -C $env:USERPROFILE\Git\dotfiles remote add gh git@github.com:tsacha/dotfiles.git
 chezmoi -S $env:USERPROFILE\Git\dotfiles apply
 ```
@@ -143,7 +144,7 @@ gpg --card-status
 gpg --fetch-keys https://keys.openpgp.org/vks/v1/by-fingerprint/50C5DE2634B79DEA87206C8B27165D579CEB4919
 gpg --card-status
 ssh-add -L
-git remote set-url origin git@github.com:tsacha/dotfiles.git
+git remote set-url origin ssh://git@codeberg.org/tsacha/dotfiles.git
 git remote add gh git@github.com:tsacha/dotfiles.git
 ```
 
@@ -158,7 +159,8 @@ Le dépôt `security` fournit notamment l'identité Git nécessaire à la signat
 Cloner le dépôt après l'activation du relais SSH :
 
 ```bash
-git clone git@github.com:tsacha/security.git ~/Git/security
+git clone ssh://git@codeberg.org/tsacha/security ~/Git/security
+git -C ~/Git/security remote add gh git@github.com:tsacha/security.git
 ```
 
 Fermer puis rouvrir WSL afin d'utiliser Fish (et donc l'alias `cms` installé

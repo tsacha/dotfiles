@@ -45,7 +45,7 @@ que ceux de chezmoi, qui les reprendra à l'étape 4.
 ```bash
 brew install gnupg pinentry-mac
 mkdir -p ~/.gnupg && chmod 700 ~/.gnupg
-printf 'enable-ssh-support\npinentry-program /opt/homebrew/bin/pinentry-mac\ndefault-cache-ttl 600\nmax-cache-ttl 7200\n' > ~/.gnupg/gpg-agent.conf
+printf 'enable-ssh-support\npinentry-program /opt/homebrew/bin/pinentry-mac\ndefault-cache-ttl 3600\nmax-cache-ttl 28800\n' > ~/.gnupg/gpg-agent.conf
 printf 'reader-port Yubico Yubi\ndisable-ccid\n' > ~/.gnupg/scdaemon.conf
 gpgconf --kill gpg-agent
 export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
