@@ -3,7 +3,6 @@
 environment {
     XDG_CURRENT_DESKTOP "niri"
     QT_QPA_PLATFORM "wayland"
-    DISPLAY ":0"
 }
 
 spawn-at-startup "awww-daemon"
@@ -199,8 +198,4 @@ recent-windows {
         Mod+Ctrl+Tab       { next-window     filter="app-id"; }
         Mod+Ctrl+Shift+Tab { previous-window filter="app-id"; }
     }
-}
-
-xwayland-satellite {
-    off
 }
