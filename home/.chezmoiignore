@@ -1,23 +1,29 @@
 {{- $wsl := eq (includeTemplate "is-wsl" .) "true" -}}
+{{- /* Scripts match by target name: run_onchange_before_winget.ps1.tmpl is winget.ps1. */ -}}
 {{ if eq .chezmoi.os "darwin" -}}
-.bashrc
-.profile
-.config/i3
+.config/environment.d
+.config/fuzzel
 .config/kanata
-.config/picom
-.config/rofi
-.config/xfce4
+.config/kglobalshortcutsrc
+.config/mako
 .config/sway
 .config/systemd
+.config/yubikey-touch-detector
 .config/fish/conf.d/dotfiles_linux.fish
 .config/fish/conf.d/dotfiles_wsl.fish
 .config/niri
+.local/share/applications
+.scripts/audio_switch.sh
+.scripts/brightness.sh
+.scripts/fuzzel-emoji
+.scripts/nightmode.sh
 .scripts/wsl-agent-relay.sh
 AppData
+Documents
 Wingetfile
-run_onchange_before_winget.ps1
-run_onchange_shortcuts.ps1
-run_onchange_after_rex.ps1
+winget.ps1
+shortcuts.ps1
+rex.ps1
 {{ else if eq .chezmoi.os "windows" -}}
 *
 !.config
@@ -25,21 +31,21 @@ run_onchange_after_rex.ps1
 !.config/git
 !AppData
 !Documents
-!run_onchange_before_winget.ps1
-!run_onchange_shortcuts.ps1
+!winget.ps1
+!shortcuts.ps1
 !rex.ps1
 {{ else -}}
-.config/kitty
 Library/
 .local/bin/keyremap
 .config/fish/conf.d/dotfiles_darwin.fish
 .ssh/config.d/gpg-agent
 Brewfile
 AppData
+Documents
 Wingetfile
-run_onchange_before_winget.ps1
-run_onchange_shortcuts.ps1
-run_onchange_after_rex.ps1
+winget.ps1
+shortcuts.ps1
+rex.ps1
 {{ if $wsl -}}
 .config/ghostty
 .config/sway
@@ -51,7 +57,6 @@ run_onchange_after_rex.ps1
 .config/yubikey-touch-detector
 .local/share/applications
 .config/kanata
-.config/systemd/user/awww.service
 .config/systemd/user/wlsunset.service
 .config/systemd/user/nvibrant.service
 .config/systemd/user/syncthing.service
@@ -60,6 +65,10 @@ run_onchange_after_rex.ps1
 .config/systemd/user/default.target.wants
 .gnupg/gpg-agent.conf
 .gnupg/scdaemon.conf
+.scripts/audio_switch.sh
+.scripts/brightness.sh
+.scripts/fuzzel-emoji
+.scripts/nightmode.sh
 {{ else -}}
 .config/fish/conf.d/dotfiles_wsl.fish
 .config/systemd/user/gpg-agent-relay.service
