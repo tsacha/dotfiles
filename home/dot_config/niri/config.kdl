@@ -32,13 +32,13 @@ input {
     focus-follows-mouse max-scroll-amount="0%"
 }
 
-output "DP-5" {
+output "DP-4" {
     mode "1920x1080@143.981003"
     scale 1
     transform "normal"
     position x=0 y=0
 }
-output "DP-6" {
+output "DP-5" {
     mode "3440x1440@143.923004"
     scale 1
     transform "normal"
