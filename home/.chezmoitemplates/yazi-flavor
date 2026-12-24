@@ -1,0 +1,202 @@
+{{- /* Dark and light differ only in which palette slot a few roles take; every other colour uses the same key. */ -}}
+{{- $c := index (includeTemplate "theme-palette" . | fromYaml) . -}}
+{{- $dark := eq . "dark" -}}
+{{- $bg := ternary $c.black1 $c.black0 $dark -}}
+{{- $green := ternary $c.green2 $c.green $dark -}}
+{{- $onGold := ternary $c.black1 $c.white $dark -}}
+{{- $surface := ternary $c.black3 $c.black2 $dark -}}
+
+[app]
+overall = { bg = "{{ $bg }}" }
+
+[mgr]
+cwd = { fg = "{{ $c.cyan }}", bold = true }
+hovered = { fg = "{{ $bg }}", bg = "{{ $c.cyan }}", bold = true }
+
+# Find
+find_keyword = { fg = "{{ $c.yellow }}", bold = true, italic = true, underline = true }
+find_position = { fg = "{{ $c.magenta }}", bg = "reset", bold = true, italic = true }
+symlink_target = { italic = true }
+
+# Marker
+marker_copied = { fg = "{{ $green }}", bg = "{{ $green }}" }
+marker_cut = { fg = "{{ $c.red }}", bg = "{{ $c.red }}" }
+marker_marked = { fg = "{{ $c.cyan }}", bg = "{{ $c.cyan }}" }
+marker_selected = { fg = "{{ $c.yellow }}", bg = "{{ $c.yellow }}" }
+
+# Count
+count_copied = { fg = "{{ $bg }}", bg = "{{ $green }}", bold = true }
+count_cut = { fg = "{{ $bg }}", bg = "{{ $c.red }}", bold = true }
+count_selected = { fg = "{{ $onGold }}", bg = "{{ $c.yellow }}", bold = true }
+
+# Border
+border_symbol = "│"
+border_style = { fg = "{{ $c.black2 }}" }
+syntect_theme = ""
+
+[indicator]
+parent = { underline = true }
+current = { fg = "{{ $c.white }}", bg = "{{ $c.black2 }}" }
+preview = { underline = true }
+padding = { open = "█", close = "█" }
+
+[tabs]
+active = { fg = "{{ $bg }}", bg = "{{ $c.green }}", bold = true }
+inactive = { fg = "{{ $c.green }}", bg = "{{ $surface }}" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[mode]
+# Normal mode
+normal_main = { fg = "{{ $bg }}", bg = "{{ $c.green }}", bold = true }
+normal_alt = { fg = "{{ $bg }}", bg = "{{ $c.white }}", bold = true }
+
+# Select mode
+select_main = { fg = "{{ $bg }}", bg = "{{ $c.red }}", bold = true }
+select_alt = { fg = "{{ $bg }}", bg = "{{ $c.white }}", bold = true }
+
+# Unset mode
+unset_main = { fg = "{{ $bg }}", bg = "{{ $c.red }}", bold = true }
+unset_alt = { fg = "{{ $bg }}", bg = "{{ $c.white }}", bold = true }
+
+[status]
+overall = { fg = "{{ $c.white }}" }
+
+# Permissions
+perm_type = { fg = "{{ $c.blue }}" }
+perm_read = { fg = "{{ $c.yellow }}" }
+perm_write = { fg = "{{ $c.red }}" }
+perm_exec = { fg = "{{ $green }}" }
+perm_sep = { fg = "{{ $c.black4 }}" }
+
+# Progress
+progress_label = { fg = "{{ $c.white }}", bold = true }
+progress_normal = { fg = "{{ $c.green }}", bg = "{{ $surface }}" }
+progress_error = { fg = "{{ $c.red }}", bg = "{{ $surface }}" }
+
+[which]
+cols = 3
+mask = { bg = "{{ $surface }}" }
+cand = { fg = "{{ $c.cyan }}", bold = true }
+rest = { fg = "{{ $c.black4 }}", italic = true }
+desc = { fg = "{{ $c.yellow }}" }
+separator = " "
+separator_style = { }
+
+[confirm]
+border = { fg = "{{ $surface }}" }
+title = { fg = "{{ $c.red }}", bold = true }
+body = { fg = "{{ $c.white }}" }
+list = { fg = "{{ $c.white }}" }
+btn_yes = { fg = "{{ $bg }}", bg = "{{ $c.cyan }}", bold = true }
+btn_no = { fg = "{{ $bg }}", bg = "{{ $c.white }}", bold = true }
+
+[spot]
+border = { fg = "{{ $surface }}" }
+title = { fg = "{{ $c.cyan }}", bold = true }
+tbl_col = { fg = "{{ $c.cyan }}" }
+tbl_cell = { fg = "{{ $onGold }}", bg = "{{ $c.yellow }}", bold = true }
+
+[notify]
+# Notification title
+title_info = { fg = "{{ $c.blue }}" }
+title_warn = { fg = "{{ $c.orange }}" }
+title_error = { fg = "{{ $c.red }}" }
+
+[pick]
+border = { fg = "{{ $c.cyan }}", bold = true }
+active = { fg = "{{ $c.magenta }}", bold = true }
+inactive = { fg = "{{ $c.black4 }}" }
+
+[input]
+border = { fg = "{{ $c.cyan }}" }
+title = { fg = "{{ $c.white }}", bold = true }
+value = { fg = "{{ $c.white }}" }
+selected = { reversed = true }
+
+[cmp]
+border = { fg = "{{ $c.cyan }}", bold = true }
+active = { fg = "{{ $bg }}", bg = "{{ $c.white }}", bold = true }
+inactive = { fg = "{{ $c.black4 }}" }
+
+[tasks]
+border = { fg = "{{ $c.cyan }}" }
+title = { fg = "{{ $c.white }}", bold = true }
+hovered = { fg = "{{ $c.magenta }}", bold = true, reversed = true }
+
+[help]
+on = { fg = "{{ $c.blue }}" }
+run = { fg = "{{ $c.cyan }}" }
+desc = { fg = "{{ $c.yellow }}", italic = true }
+hovered = { reversed = true, bold = true }
+footer = { fg = "{{ $bg }}", bg = "{{ $c.white }}", bold = true }
+
+[filetype]
+rules = [
+
+  { mime = "image/*", fg = "{{ $c.magenta }}" },
+
+
+  { mime = "{audio,video}/*", fg = "{{ $c.yellow }}" },
+
+
+  { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "{{ $c.red }}" },
+
+
+  { mime = "application/{pdf,doc,rtf}", fg = "{{ $c.orange }}" },
+
+
+  { mime = "inode/empty", fg = "{{ $c.black4 }}" },
+
+
+  { url = "*", is = "orphan", fg = "{{ $bg }}", bg = "{{ $c.red }}" },
+  { url = "*/", is = "orphan", fg = "{{ $bg }}", bg = "{{ $c.red }}" },
+  { url = "*", is = "link", fg = "{{ $c.cyan2 }}" },
+  { url = "*/", is = "link", fg = "{{ $c.cyan2 }}" },
+  { url = "*", is = "block", fg = "{{ $c.white }}" },
+  { url = "*", is = "char", fg = "{{ $c.white }}" },
+  { url = "*", is = "fifo", fg = "{{ $c.magenta }}" },
+  { url = "*", is = "sock", fg = "{{ $c.magenta }}" },
+  { url = "*", is = "sticky", fg = "{{ $c.white }}" },
+  { url = "*", is = "dummy", fg = "{{ $bg }}", bg = "{{ $c.red }}" },
+  { url = "*/", is = "dummy", fg = "{{ $bg }}", bg = "{{ $c.red }}" },
+
+
+  { url = "*/", fg = "{{ $c.blue2 }}" },
+  { url = "*", is = "exec", fg = "{{ $c.green2 }}" },
+  { url = "*", fg = "{{ $c.white }}" }
+]
+
+[icon]
+dirs = [
+  { name = ".config", text = "", fg = "{{ $c.cyan }}" },
+  { name = ".git", text = "", fg = "{{ $c.cyan }}" },
+  { name = ".github", text = "", fg = "{{ $c.cyan }}" },
+  { name = ".npm", text = "", fg = "{{ $c.cyan }}" },
+  { name = "Desktop", text = "", fg = "{{ $c.cyan }}" },
+  { name = "Development", text = "", fg = "{{ $c.cyan }}" },
+  { name = "Documents", text = "", fg = "{{ $c.cyan }}" },
+  { name = "Downloads", text = "", fg = "{{ $c.cyan }}" },
+  { name = "Library", text = "", fg = "{{ $c.cyan }}" },
+  { name = "Movies", text = "", fg = "{{ $c.cyan }}" },
+  { name = "Music", text = "", fg = "{{ $c.cyan }}" },
+  { name = "Pictures", text = "", fg = "{{ $c.cyan }}" },
+  { name = "Public", text = "", fg = "{{ $c.cyan }}" },
+  { name = "Videos", text = "", fg = "{{ $c.cyan }}" }
+]
+conds = [
+
+  { if = "orphan", text = "", fg = "{{ $c.red }}" },
+  { if = "link", text = "", fg = "{{ $c.cyan2 }}" },
+  { if = "block", text = "", fg = "{{ $c.white }}" },
+  { if = "char", text = "", fg = "{{ $c.white }}" },
+  { if = "fifo", text = "", fg = "{{ $c.magenta }}" },
+  { if = "sock", text = "", fg = "{{ $c.magenta }}" },
+  { if = "sticky", text = "", fg = "{{ $c.white }}" },
+  { if = "dummy", text = "", fg = "{{ $c.red }}" },
+
+
+  { if = "dir", text = "", fg = "{{ $c.blue2 }}" },
+  { if = "exec", text = "", fg = "{{ $c.green2 }}" },
+  { if = "!dir", text = "", fg = "{{ $c.white }}" }
+]

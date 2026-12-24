@@ -1,6 +1,5 @@
 #!/usr/bin/env fish
-# Hashes re-run this on any theme change.
-{{ range (glob (joinPath .chezmoi.sourceDir "dot_config/bat/themes/*")) -}}
-# {{ . | include | sha256sum }}
-{{ end -}}
+# Hashes of the rendered themes, so that a change to the shared template or to the palette re-runs this.
+# {{ includeTemplate "bat-tmtheme" "dark" | sha256sum }}
+# {{ includeTemplate "bat-tmtheme" "light" | sha256sum }}
 bat cache --build
