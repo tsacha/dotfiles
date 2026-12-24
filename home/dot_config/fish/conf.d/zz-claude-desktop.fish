@@ -1,11 +1,7 @@
-# The Claude desktop app copies the environment it captures from this shell into every command it runs, as
-# `export NAME=value` arguments, so exported secrets show up in plain text in `ps` and in session transcripts.
-# Drop them only for that capture: terminals, the app's own Terminal panel and scripts keep them. gh in the
-# app uses its keychain login. Sourced last (zz-) so it runs after the conf.d files that export secrets.
-# To keep one secret in the app, add its name to claude_desktop_keep.
-#
-# The capture shell is an interactive login fish whose parent is "Claude Helper", with no TERM_PROGRAM and no
-# __CFBundleIdentifier; the Terminal panel has the same parent but TERM_PROGRAM=claude-desktop (seen 2026-10-13).
+# The Claude desktop app copies the environment of this shell into every command it runs as `export NAME=value`
+# arguments, which puts secrets in `ps` and in transcripts. Drop them for that capture shell only: its parent is
+# "Claude Helper", and the app's Terminal panel sets TERM_PROGRAM=claude-desktop. zz- makes it run after the files
+# that export secrets. Add a name to claude_desktop_keep to keep that secret in the app.
 status is-interactive; or return
 set -l __claude_parent (ps -o comm= -p (string trim (ps -o ppid= -p $fish_pid)))
 if string match -q '*/Claude Helper*' -- $__claude_parent; and test "$TERM_PROGRAM" != claude-desktop

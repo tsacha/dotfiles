@@ -1,13 +1,7 @@
-if type -q kubecolor
-    function kubectl --wraps kubectl
+function kubectl --wraps kubectl
+    if command -q kubecolor
         command kubecolor $argv
-    end
-
-    function k --wraps kubectl
-        command kubecolor $argv
-    end
-
-    function kubecolor --wraps kubectl
-        command kubecolor $argv
+    else
+        command kubectl $argv
     end
 end

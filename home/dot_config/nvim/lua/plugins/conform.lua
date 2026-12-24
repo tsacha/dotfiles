@@ -8,7 +8,6 @@ require("conform").setup({
 		sh = { "shfmt" },
 		bash = { "shfmt" },
 		zsh = { "shfmt" },
-		--helm = { "yamlfmt" },
 		yaml = { "yamlfmt" },
 		markdown = { "prettier" },
 	},
@@ -16,23 +15,14 @@ require("conform").setup({
 		yamlfmt = {
 			inherit = false,
 			command = "yamlfmt",
-			args = {
-				"-formatter",
-				"include_document_start=false",
-				"-",
-			},
+			args = { "-formatter", "include_document_start=false", "-" },
 		},
 	},
 	format_on_save = function(bufnr)
-		local ignore_filetypes = {}
-		if vim.tbl_contains(ignore_filetypes, vim.bo[bufnr].filetype) then
-			return
-		end
 		if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
 			return
 		end
-		local bufname = vim.api.nvim_buf_get_name(bufnr)
-		if bufname:match("/node_modules/") then
+		if vim.api.nvim_buf_get_name(bufnr):match("/node_modules/") then
 			return
 		end
 		return { timeout_ms = 500, lsp_format = "fallback" }
@@ -51,16 +41,9 @@ end, { desc = "Disable autoformat-on-save", bang = true })
 vim.api.nvim_create_user_command("FormatEnable", function()
 	vim.b.disable_autoformat = false
 	vim.g.disable_autoformat = false
-	vim.notify("Autoformat enabled", vim.log.levels.INFO)
+	vim.notify("Autoformat enabled")
 end, { desc = "Re-enable autoformat-on-save" })
 
-local auto_format = true
-
 vim.keymap.set("n", "<leader>uf", function()
-	auto_format = not auto_format
-	if auto_format then
-		vim.cmd("FormatEnable")
-	else
-		vim.cmd("FormatDisable")
-	end
-end, { desc = "Toggle Autoformat" })
+	vim.cmd(vim.g.disable_autoformat and "FormatEnable" or "FormatDisable")
+end, { desc = "Toggle autoformat" })

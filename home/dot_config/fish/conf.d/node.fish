@@ -1,5 +1,5 @@
 # Not named nvm.fish: that name belongs to the conf.d file installed by jorgebucaran/nvm.fish.
-status is-interactive || exit
+status is-interactive; or return
 
 function _nvm_auto_use --on-variable PWD
     set -l dir $PWD

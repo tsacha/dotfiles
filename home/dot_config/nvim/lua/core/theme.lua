@@ -3,9 +3,8 @@ local M = {}
 M.plugin = { src = "https://github.com/rose-pine/neovim", name = "rose-pine" }
 
 function M.apply()
-	vim.o.termguicolors = true
 	require("rose-pine").setup({
-		variant = "auto", -- rose-pine-dawn on light background, main on dark
+		variant = "auto",
 		dark_variant = "main",
 		-- stylua: ignore
 		highlight_groups = {

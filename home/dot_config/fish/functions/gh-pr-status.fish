@@ -1,5 +1,4 @@
 function gh-pr-status
-    # Precompute colors once (avoids a set_color subshell per line)
     set -l c_approved (set_color green)
     set -l c_review (set_color yellow)
     set -l c_changes (set_color red)
@@ -8,7 +7,6 @@ function gh-pr-status
     set -l c_age (set_color cyan)
     set -l c_reset (set_color normal)
 
-    # --cache: réponse mise en cache 60s -> les appels suivants sont ~20x plus rapides
     gh api graphql --cache 60s -f query='
     query {
       search(query: "author:@me is:open is:pr is:unmerged archived:false", type: ISSUE, first: 100) {
@@ -42,7 +40,6 @@ function gh-pr-status
                     set color $c_review
             end
 
-            # One printf per line, no subshells
             printf '%s%-20s%s %s%4s%s %s%-40s%s %s\n' \
                 $color $decision $c_reset \
                 $c_age $age $c_reset \

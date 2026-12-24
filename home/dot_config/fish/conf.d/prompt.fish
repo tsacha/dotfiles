@@ -4,7 +4,7 @@ function fish_prompt
     set_color blue
     echo -n (prompt_pwd)
 
-    # fish_git_prompt forks four processes to print just the branch; each exec costs ~6ms under Jamf Protect.
+    # fish_git_prompt runs several git processes to print a branch name, and every exec is slow under Jamf Protect.
     set -l branch (command git rev-parse --abbrev-ref HEAD 2>/dev/null)
     test "$branch" = HEAD; and set branch (command git rev-parse --short HEAD)
     if test -n "$branch"
@@ -34,7 +34,7 @@ function fish_right_prompt
     test -z "$k8s_context"; or test "$k8s_context" = null; and return
 
     set -l k8s_ns $k8s[2]
-    if test -z "$k8s_ns" -o "$k8s_ns" = default
+    if test -z "$k8s_ns"; or test "$k8s_ns" = default
         set k8s_ns ""
     else
         set k8s_ns "/$k8s_ns"

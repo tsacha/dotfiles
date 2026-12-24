@@ -1,4 +1,4 @@
-# Loaded on first call: `wt config shell init fish` costs ~70ms, too much for every shell the async prompt spawns.
+# Loaded on first call because `wt config shell init fish` is too slow to run in every shell the async prompt spawns.
 function wt
     command wt config shell init fish | source
     wt $argv

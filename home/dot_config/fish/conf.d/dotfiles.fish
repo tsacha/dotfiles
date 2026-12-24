@@ -1,13 +1,12 @@
-set -U fish_greeting ""
+set -g fish_greeting
 
 set -gx EDITOR nvim
 
 fish_add_path $HOME/.local/bin
 fish_add_path $HOME/.cargo/bin
 
-alias cat="bat -pp --theme-dark=theme-dark --theme-light=theme-light"
+alias cat="bat -pp"
 alias ls="eza --long --header --git"
-alias ag="ag -f"
 alias cm="chezmoi -S ~/Git/dotfiles -c ~/Git/dotfiles/chezmoi.toml --persistent-state ~/.config/chezmoi/chezmoistate.boltdb"
 alias cms="chezmoi -S ~/Git/security -c ~/Git/security/chezmoi.toml --persistent-state ~/.config/chezmoi/chezmoistate-security.boltdb"
 alias gg="cd (git rev-parse --show-toplevel)"
@@ -28,8 +27,11 @@ abbr --add wt-list --regex wl -- 'wt list'
 
 bind ctrl-backspace backward-kill-token
 bind alt-backspace backward-kill-word
-bind \cr __fzf_reverse_isearch
+bind ctrl-r __fzf_reverse_isearch
 
-status is-interactive; and zoxide init fish | source
+if status is-interactive
+    zoxide init fish | source
+    functions -e zi
+end
 # tmux masks TERM_PROGRAM, so link detection fails even though tmux.conf forwards OSC 8.
 set -q TMUX; and set -gx FORCE_HYPERLINK 1

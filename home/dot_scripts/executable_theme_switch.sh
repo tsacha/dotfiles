@@ -9,7 +9,6 @@ cm=(
 theme_targets=(
 	"$HOME/.config/git/config"
 	"$HOME/.config/gitu/config.toml"
-	"$HOME/.config/fish/conf.d/theme.fish"
 	"$HOME/.config/k9s/skins/theme.yaml"
 	"$HOME/.config/tmux/tmux.conf"
 	"$HOME/.config/tmux/theme.conf"
@@ -27,9 +26,17 @@ set_wallpaper() {
 	awww img --transition-type simple --transition-step 4 "$1" >/dev/null 2>&1 || true
 }
 
+# Running fish shells pick up a universal variable change at once and repaint (see fish/conf.d/theme.fish).
+publish_scheme() {
+	command -v fish >/dev/null 2>&1 || return 0
+	# The random nonce makes every switch a change, so shells already on $scheme still fire their handler.
+	fish -c "set -U theme_scheme $scheme (random)"
+}
+
 apply_theme() {
 	"${cm[@]}" apply --force "${theme_targets[@]}" "$@"
 	reload_tmux
+	publish_scheme
 }
 
 if [[ -n ${WSL_DISTRO_NAME:-} || -n ${WSL_INTEROP:-} ]]; then
@@ -53,22 +60,28 @@ if [ "$(uname)" != "Darwin" ]; then
 		current_theme=$(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage)
 		if [ "$current_theme" == "org.kde.breezedark.desktop" ]; then
 			plasma-apply-lookandfeel -a org.kde.breeze.desktop
+			scheme=light
 		else
 			plasma-apply-lookandfeel -a org.kde.breezedark.desktop
+			scheme=dark
 		fi
+		publish_scheme
 	else
 		if [ "$(gsettings get org.gnome.desktop.interface color-scheme)" == "'prefer-light'" ]; then
 			gsettings set org.gnome.desktop.interface color-scheme \'prefer-dark\'
 			gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
 			set_wallpaper "$HOME/.wallpapers/dark.jpg"
+			scheme=dark
 		elif [ "$(gsettings get org.gnome.desktop.interface color-scheme)" == "'prefer-dark'" ]; then
 			gsettings set org.gnome.desktop.interface color-scheme \'prefer-light\'
 			gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
 			set_wallpaper "$HOME/.wallpapers/light.png"
+			scheme=light
 		elif [ "$(gsettings get org.gnome.desktop.interface color-scheme)" == "'default'" ]; then
 			gsettings set org.gnome.desktop.interface color-scheme \'prefer-light\'
 			gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
 			set_wallpaper "$HOME/.wallpapers/light.png"
+			scheme=light
 		fi
 		apply_theme \
 			~/.config/sway/config \
@@ -81,5 +94,10 @@ if [ "$(uname)" != "Darwin" ]; then
 	fi
 else
 	osascript -e 'tell app "System Events" to tell appearance preferences to set dark mode to not dark mode'
+	if [ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" = Dark ]; then
+		scheme=dark
+	else
+		scheme=light
+	fi
 	apply_theme ~/.config/k9s/config.yaml
 fi

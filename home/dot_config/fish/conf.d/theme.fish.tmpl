@@ -1,24 +1,26 @@
-{{- $scheme := includeTemplate "color-scheme" . | trim -}}
 {{- $palette := includeTemplate "theme-palette" . | fromYaml -}}
-{{- $c := index $palette $scheme -}}
+# Both palettes are rendered so running shells can switch without chezmoi re-rendering this file.
+function __theme_apply --argument-names scheme
+    switch $scheme
+{{- range $scheme := list "light" "dark" }}
+{{- $c := index $palette $scheme }}
+        case {{ $scheme }}
+            set -g fish_color_normal {{ trimPrefix "#" $c.white }}
+            set -g fish_color_command {{ trimPrefix "#" $c.orange }}
+            set -g fish_color_keyword {{ trimPrefix "#" $c.green }}
+            set -g fish_color_quote {{ trimPrefix "#" $c.cyan }}
+            set -g fish_color_redirection {{ trimPrefix "#" $c.magenta }}
+            set -g fish_color_end {{ trimPrefix "#" $c.magenta }}
+            set -g fish_color_error {{ trimPrefix "#" $c.red }}
+            set -g fish_color_param {{ trimPrefix "#" $c.blue }}
+            set -g fish_color_operator {{ trimPrefix "#" $c.black5 }}
+            set -g fish_color_comment {{ trimPrefix "#" $c.black4 }}
 
-set -g fish_color_normal {{ trimPrefix "#" $c.white }}
-set -g fish_color_command {{ trimPrefix "#" $c.orange }}
-set -g fish_color_keyword {{ trimPrefix "#" $c.green }}
-set -g fish_color_quote {{ trimPrefix "#" $c.cyan }}
-set -g fish_color_redirection {{ trimPrefix "#" $c.magenta }}
-set -g fish_color_end {{ trimPrefix "#" $c.magenta }}
-set -g fish_color_error {{ trimPrefix "#" $c.red }}
-set -g fish_color_param {{ trimPrefix "#" $c.blue }}
-set -g fish_color_operator {{ trimPrefix "#" $c.black5 }}
-set -g fish_color_comment {{ trimPrefix "#" $c.black4 }}
-
-set -g fish_pager_color_description {{ trimPrefix "#" $c.black4 }}
-set -g fish_pager_color_selected_prefix {{ trimPrefix "#" $c.black0 }}
-set -g fish_pager_color_selected_completion {{ trimPrefix "#" $c.black1 }}
-set -g fish_pager_color_selected_description {{ trimPrefix "#" $c.black2 }}
-set -g fish_pager_color_selected_background --background={{ trimPrefix "#" $c.white }}
-
+            set -g fish_pager_color_description {{ trimPrefix "#" $c.black4 }}
+            set -g fish_pager_color_selected_prefix {{ trimPrefix "#" $c.black0 }}
+            set -g fish_pager_color_selected_completion {{ trimPrefix "#" $c.black1 }}
+            set -g fish_pager_color_selected_description {{ trimPrefix "#" $c.black2 }}
+            set -g fish_pager_color_selected_background --background={{ trimPrefix "#" $c.white }}
 {{- $blue := includeTemplate "hex2rgb" $c.blue -}}
 {{- $cyan := includeTemplate "hex2rgb" $c.cyan -}}
 {{- $green := includeTemplate "hex2rgb" $c.green -}}
@@ -28,7 +30,8 @@ set -g fish_pager_color_selected_background --background={{ trimPrefix "#" $c.wh
 {{- $orange := includeTemplate "hex2rgb" $c.orange -}}
 {{- $fg := includeTemplate "hex2rgb" $c.white -}}
 {{- $muted := includeTemplate "hex2rgb" $c.black5 }}
-set -gx FZF_DEFAULT_OPTS "\
+
+            set -gx FZF_DEFAULT_OPTS "\
 --color=fg:{{ $c.white }},bg:{{ $c.black1 }},hl:{{ $c.red }} \
 --color=fg+:{{ $c.white }},bg+:{{ $c.black3 }},hl+:{{ $c.red }} \
 --color=border:{{ $c.magenta }},header:{{ $c.blue }},gutter:{{ $c.black1 }} \
@@ -49,4 +52,24 @@ set -gx FZF_DEFAULT_OPTS "\
   (dict "c" $red     "e" (list "pdf" "epub"))
   (dict "c" $orange  "e" (list "json" "yaml" "yml" "toml" "ini" "conf"))
   (dict "c" $muted   "e" (list "bak" "tmp" "swp" "log")) }}
-set -gx LS_COLORS "{{ range $s := $struct }}{{ range $s.k }}{{ . }}={{ $s.c }}:{{ end }}{{ end }}{{ range $g := $exts }}{{ range $g.e }}*.{{ . }}=38;2;{{ $g.c }}:{{ end }}{{ end }}*~=38;2;{{ $muted }}"
+            set -gx BAT_THEME theme-{{ $scheme }}
+            set -gx LS_COLORS "{{ range $s := $struct }}{{ range $s.k }}{{ . }}={{ $s.c }}:{{ end }}{{ end }}{{ range $g := $exts }}{{ range $g.e }}*.{{ . }}=38;2;{{ $g.c }}:{{ end }}{{ end }}*~=38;2;{{ $muted }}"
+{{- end }}
+        case '*'
+            return 1
+    end
+    status is-interactive; and commandline -f repaint 2>/dev/null
+    return 0
+end
+
+# theme_switch.sh publishes the new scheme as a universal variable, which fish pushes to every running shell.
+function __theme_on_switch --on-variable theme_scheme
+    __theme_apply $theme_scheme[1]
+end
+
+# Covers theme changes made outside theme_switch.sh, when the terminal reports them (OSC 11 / mode 2031).
+function __theme_on_terminal --on-variable fish_terminal_color_theme
+    __theme_apply $fish_terminal_color_theme
+end
+
+__theme_apply (get_color_scheme)

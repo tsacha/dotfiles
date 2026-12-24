@@ -1,4 +1,7 @@
-require("telescope").setup({
+local telescope = require("telescope")
+local builtin = require("telescope.builtin")
+
+telescope.setup({
 	defaults = {
 		layout_strategy = "horizontal",
 		layout_config = {
@@ -12,49 +15,28 @@ require("telescope").setup({
 		},
 	},
 })
+telescope.load_extension("fzf")
+-- Loaded at startup, not on first use, so that hijack_netrw applies to `nvim <dir>` as well.
+telescope.load_extension("file_browser")
 
 local map = vim.keymap.set
-map("n", "<leader>fs", function()
-	require("telescope.builtin").current_buffer_fuzzy_find({})
-end)
-
+map("n", "<leader>fs", builtin.current_buffer_fuzzy_find, { desc = "Search in buffer" })
 map("n", "<leader>fS", function()
-	local root = vim.fs.root(0, ".git") or vim.uv.cwd()
-	require("telescope.builtin").live_grep({
-		cwd = root,
-	})
-end)
-
-map("n", "<leader>fb", function()
-	require("telescope.builtin").buffers({})
-end)
-
+	builtin.live_grep({ cwd = vim.fs.root(0, ".git") or vim.uv.cwd() })
+end, { desc = "Grep in repository" })
+map("n", "<leader>fb", builtin.buffers, { desc = "Buffers" })
 map("n", "<leader>fg", function()
-	require("telescope.builtin").git_files({
-		show_untracked = true,
-	})
-end)
-
-map("n", "<leader>fm", function()
-	require("telescope.builtin").marks({})
-end)
-map("n", "<leader>fr", function()
-	require("telescope.builtin").registers({})
-end)
-
-map("n", "<leader>dd", function()
-	require("telescope.builtin").diagnostics({})
-end)
-
-map("n", "<leader>fF", function()
-	require("telescope.builtin").find_files()
-end)
-
+	builtin.git_files({ show_untracked = true })
+end, { desc = "Git files" })
+map("n", "<leader>fm", builtin.marks, { desc = "Marks" })
+map("n", "<leader>fr", builtin.registers, { desc = "Registers" })
+map("n", "<leader>dd", builtin.diagnostics, { desc = "Diagnostics" })
+map("n", "<leader>fF", builtin.find_files, { desc = "Find files" })
 map("n", "<leader>ff", function()
-	require("telescope").extensions.file_browser.file_browser({
+	telescope.extensions.file_browser.file_browser({
 		path = "%:p:h",
 		no_ignore = true,
 		grouped = true,
 		follow_symlinks = true,
 	})
-end)
+end, { desc = "File browser" })

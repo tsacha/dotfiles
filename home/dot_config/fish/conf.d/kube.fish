@@ -1,5 +1,5 @@
 set -gx K9S_CONFIG_DIR $HOME/.config/k9s
-set -gx PATH $PATH $HOME/.krew/bin
+fish_add_path --append $HOME/.krew/bin
 
 abbr --add k kubectl
 abbr --add ku 'kubie ctx'
@@ -21,7 +21,6 @@ if status is-interactive; and test -f ~/.config/fish/conf.d/kube_clusters.fish
 
         abbr --add k$key "KUBECONFIG=~/.kube/clusters/$name.yaml"
         abbr --add k{$key}k "KUBECONFIG=~/.kube/clusters/$name.yaml kubectl"
-        alias k{$key}c="KUBECONFIG=~/.kube/clusters/$name.yaml kubie ctx $name -n (kubectl get ns -o jsonpath='{range .items[*]}{.metadata.name}{\"\\n\"}{end}' | fzf --tac)"
     end
 end
 
@@ -35,7 +34,6 @@ set -l k_shortcuts \
     nt="-o=yaml | kubectl neat | yq -C"
 
 for pair in $k_shortcuts
-    set -l name (string split -m 1 "=" $pair)[1]
-    set -l value (string split -m 1 "=" $pair)[2]
-    abbr --add $name --command kubectl -- $value
+    set -l kv (string split -m 1 = -- $pair)
+    abbr --add $kv[1] --command kubectl -- $kv[2]
 end

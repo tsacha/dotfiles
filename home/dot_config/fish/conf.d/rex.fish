@@ -1,5 +1,4 @@
-# rex-apply-settings leaves this marker when the Rex app could not take the settings (no window yet):
-# a Rex terminal means a window is open, so retry here, in the background.
+# rex-apply-settings leaves this marker when no Rex window could take the settings. A Rex terminal means a window is open, so retry.
 status is-interactive; or return
 set -q REX_BLOCK; or return
 test -e ~/.config/rex/.apply-pending; or return

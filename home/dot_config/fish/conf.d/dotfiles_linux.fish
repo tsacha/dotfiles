@@ -1,6 +1,6 @@
 abbr --add ta go-task
 
-if type -q go-task
+if command -q go-task
     set -gx GO_TASK_PROGNAME go-task
     go-task --completion fish | source
 end

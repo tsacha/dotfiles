@@ -1,9 +1,6 @@
-if test -d ~/.bun/bin
-    set --export BUN_INSTALL "$HOME/.bun"
-    set --export PATH $BUN_INSTALL/bin $PATH
-end
-
 if test -x /opt/homebrew/opt/bun/bin/bun
-    set --export BUN_INSTALL /opt/homebrew/opt/bun
-    set --export PATH $BUN_INSTALL/bin $PATH
+    set -gx BUN_INSTALL /opt/homebrew/opt/bun
+else if test -d ~/.bun/bin
+    set -gx BUN_INSTALL ~/.bun
 end
+set -q BUN_INSTALL; and fish_add_path $BUN_INSTALL/bin
