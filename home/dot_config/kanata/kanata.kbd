@@ -1,6 +1,6 @@
 (defvar
   ;; Selenium timings: https://onedeadkey.github.io/selenium/
-  ;; tap-preferred, 300 ms - homerow mods and the Nav layer thumb.
+  ;; tap-preferred, 200 ms - homerow mods and the Nav layer thumb.
   ;; Hold never triggers early, so raising this does not delay typing:
   ;; a tap still resolves on release. It only sets how long a mod needs.
   tap_pref 200

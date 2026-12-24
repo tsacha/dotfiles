@@ -7,7 +7,7 @@ fish_add_path $HOME/.cargo/bin
 
 alias cat="bat -pp"
 alias ls="eza --long --header --git"
-alias cm="chezmoi -S ~/Git/dotfiles -c ~/Git/dotfiles/chezmoi.toml --persistent-state ~/.config/chezmoi/chezmoistate.boltdb"
+alias cm="chezmoi -S ~/Git/dotfiles --persistent-state ~/.config/chezmoi/chezmoistate.boltdb"
 alias cms="chezmoi -S ~/Git/security -c ~/Git/security/chezmoi.toml --persistent-state ~/.config/chezmoi/chezmoistate-security.boltdb"
 alias gg="cd (git rev-parse --show-toplevel)"
 alias gs="git status"

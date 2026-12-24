@@ -3,14 +3,13 @@
 cm=(
 	chezmoi
 	-S "$HOME/Git/dotfiles"
-	-c "$HOME/Git/dotfiles/chezmoi.toml"
 	--persistent-state "$HOME/.config/chezmoi/chezmoistate.boltdb"
 )
+# Only the files whose template reads the color scheme.
 theme_targets=(
 	"$HOME/.config/git/config"
 	"$HOME/.config/gitu/config.toml"
 	"$HOME/.config/k9s/skins/theme.yaml"
-	"$HOME/.config/tmux/tmux.conf"
 	"$HOME/.config/tmux/theme.conf"
 )
 
@@ -84,13 +83,11 @@ if [ "$(uname)" != "Darwin" ]; then
 			scheme=light
 		fi
 		apply_theme \
-			~/.config/sway/config \
 			~/.config/sway/config.d/theme-colors \
-			~/.config/niri/config.kdl \
 			~/.config/niri/layout.kdl \
 			~/.config/mako/config \
 			~/.config/fuzzel/fuzzel.ini
-		swaymsg reload
+		[ -n "${SWAYSOCK:-}" ] && swaymsg reload
 	fi
 else
 	osascript -e 'tell app "System Events" to tell appearance preferences to set dark mode to not dark mode'
@@ -99,5 +96,5 @@ else
 	else
 		scheme=light
 	fi
-	apply_theme ~/.config/k9s/config.yaml
+	apply_theme
 fi

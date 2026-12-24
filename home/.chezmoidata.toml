@@ -1,6 +1,3 @@
-[themes.yazi]
-packages = []
-
 [theme.light]
 name = "rose-pine-dawn"
 title = "Rose Pine Dawn"
